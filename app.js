@@ -165,59 +165,83 @@
   }
 
   /* ------------------------------------------------------------------------
-     Web Audio API Progressive Trance Synthesizer (Self-Contained)
+     Web Audio API Lush Melodic Ambient Synthesizer (Self-Contained)
+     Inspired by Jaytech — "Atlantic (Ambient Revisit)" (Anjunachill)
+     Warm stereo algorithmic reverb wash + stereo ping-pong delay
      ------------------------------------------------------------------------ */
   const PRESETS = {
-    deep: {
-      name: 'Deep Progressive',
-      bpm: 124,
-      defaultCutoff: 2400,
+    atlantic: {
+      name: 'Atlantic Drift',
+      bpm: 96,
+      defaultCutoff: 2200,
+      pulseStyle: 'none',
+      // Warm B♭ Major: B♭maj9 -> Gm9 -> E♭maj9 -> Fadd9
       chords: [
-        [220.0, 261.63, 329.63, 392.0, 493.88],
-        [174.61, 220.0, 261.63, 329.63, 392.0],
-        [196.0, 261.63, 329.63, 392.0, 493.88],
-        [196.0, 246.94, 293.66, 329.63, 440.0],
+        [116.54, 174.61, 220.0, 261.63, 293.66],
+        [98.0, 146.83, 174.61, 220.0, 233.08],
+        [155.56, 233.08, 293.66, 349.23, 392.0],
+        [87.31, 130.81, 196.0, 220.0, 261.63],
       ],
-      bass: [55.0, 43.65, 65.41, 49.0],
-      arpPattern: [0, 2, 1, 3, 2, 4, 3, 1, 0, 3, 2, 4, 1, 2, 3, 2],
+      bass: [58.27, 49.0, 77.78, 87.31],
+      // Expressive breathing motif (-1 = rest)
+      motif: [2, -1, 4, -1, 3, 2, -1, 1, 2, -1, 3, -1, 4, -1, 2, -1],
+      velocities: [0.92, 0, 0.78, 0, 0.68, 0.6, 0, 0.74, 0.88, 0, 0.72, 0, 0.85, 0, 0.64, 0],
+      voiceStyle: 'felt',
       arpOctave: 2,
-      arpDecay: 0.24,
-      padGain: 0.11,
+      arpDecay: 0.95,
+      padGain: 0.145,
       arpGain: 0.115,
+      bassGain: 0.19,
+      reverbWet: 0.48,
+      delayWet: 0.34,
     },
-    melodic: {
-      name: 'Melodic Pulse',
-      bpm: 132,
-      defaultCutoff: 3400,
+    dusk: {
+      name: 'Anjuna Dusk',
+      bpm: 118,
+      defaultCutoff: 2600,
+      pulseStyle: 'heartbeat',
+      // Melodic F Major: Fmaj9 -> Dm9 -> B♭maj9 -> C6/9
       chords: [
-        [185.0, 220.0, 277.18, 329.63, 415.3],
-        [146.83, 220.0, 277.18, 369.99, 440.0],
-        [220.0, 277.18, 329.63, 415.3, 493.88],
-        [164.81, 207.65, 246.94, 329.63, 415.3],
+        [174.61, 220.0, 261.63, 329.63, 392.0],
+        [146.83, 220.0, 261.63, 329.63, 349.23],
+        [116.54, 174.61, 220.0, 261.63, 293.66],
+        [130.81, 196.0, 220.0, 293.66, 329.63],
       ],
-      bass: [46.25, 73.42, 55.0, 41.2],
-      arpPattern: [0, 1, 3, 4, 2, 3, 4, 1, 0, 2, 4, 3, 2, 1, 3, 4],
+      bass: [87.31, 73.42, 58.27, 65.41],
+      motif: [0, 2, 3, -1, 4, 3, 2, -1, 1, 2, 4, 3, 2, -1, 3, 1],
+      velocities: [0.9, 0.68, 0.78, 0, 0.88, 0.66, 0.72, 0, 0.82, 0.68, 0.9, 0.7, 0.76, 0, 0.72, 0.6],
+      voiceStyle: 'warmPluck',
       arpOctave: 2,
-      arpDecay: 0.19,
-      padGain: 0.105,
-      arpGain: 0.13,
+      arpDecay: 0.48,
+      padGain: 0.13,
+      arpGain: 0.11,
+      bassGain: 0.18,
+      reverbWet: 0.4,
+      delayWet: 0.32,
     },
     nocturne: {
-      name: 'Nocturne Arp',
-      bpm: 138,
-      defaultCutoff: 2900,
+      name: 'Nocturne Melodic',
+      bpm: 128,
+      defaultCutoff: 3100,
+      pulseStyle: 'progressive',
+      // Uplifting D Minor / F Major: Dm9 -> B♭maj7 -> Fmaj9 -> Csus4
       chords: [
-        [130.81, 155.56, 196.0, 233.08, 293.66],
-        [155.56, 207.65, 246.94, 311.13, 392.0],
-        [155.56, 196.0, 233.08, 293.66, 349.23],
-        [174.61, 233.08, 293.66, 349.23, 392.0],
+        [146.83, 220.0, 261.63, 329.63, 349.23],
+        [116.54, 174.61, 220.0, 293.66, 349.23],
+        [174.61, 220.0, 261.63, 329.63, 392.0],
+        [130.81, 174.61, 196.0, 261.63, 329.63],
       ],
-      bass: [65.41, 51.91, 77.78, 58.27],
-      arpPattern: [0, 3, 1, 4, 2, 3, 0, 4, 1, 2, 4, 3, 0, 2, 3, 1],
+      bass: [73.42, 58.27, 87.31, 65.41],
+      motif: [0, 2, 3, 4, 2, 3, 4, 1, 0, 2, 4, 3, 2, 1, 3, 4],
+      velocities: [0.94, 0.66, 0.8, 0.72, 0.86, 0.65, 0.82, 0.62, 0.92, 0.68, 0.88, 0.72, 0.8, 0.64, 0.76, 0.7],
+      voiceStyle: 'shimmer',
       arpOctave: 2,
-      arpDecay: 0.15,
-      padGain: 0.095,
-      arpGain: 0.135,
+      arpDecay: 0.34,
+      padGain: 0.12,
+      arpGain: 0.115,
+      bassGain: 0.19,
+      reverbWet: 0.36,
+      delayWet: 0.34,
     },
   };
 
@@ -230,13 +254,16 @@
       this.padBus = null;
       this.arpBus = null;
       this.bassBus = null;
-      this.kickBus = null;
-      this.delayNode = null;
+      this.pulseBus = null;
+      this.delayLeft = null;
+      this.delayRight = null;
+      this.delayWetGain = null;
+      this.reverbWetGain = null;
 
       this.isPlaying = false;
-      this.presetKey = 'deep';
-      this.cutoffHz = PRESETS.deep.defaultCutoff;
-      this.volume = 0.55;
+      this.presetKey = 'atlantic';
+      this.cutoffHz = PRESETS.atlantic.defaultCutoff;
+      this.volume = 0.58;
 
       this.schedulerTimer = null;
       this.nextNoteTime = 0;
@@ -245,6 +272,26 @@
 
       this.freqData = new Uint8Array(512);
       this.timeData = new Uint8Array(1024);
+    }
+
+    createLushImpulse(ctx, seconds, decayRate) {
+      const rate = ctx.sampleRate;
+      const length = Math.floor(rate * seconds);
+      const buffer = ctx.createBuffer(2, length, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buffer.getChannelData(ch);
+        let lp = 0;
+        const alpha = 0.14;
+        for (let i = 0; i < length; i++) {
+          const t = i / length;
+          const onset = Math.min(1, i / (rate * 0.035));
+          const env = onset * Math.pow(1 - t, decayRate);
+          const white = Math.random() * 2 - 1;
+          lp += alpha * (white - lp);
+          data[i] = lp * env;
+        }
+      }
+      return buffer;
     }
 
     initContext() {
@@ -258,68 +305,109 @@
       this.masterFilter = ctx.createBiquadFilter();
       this.masterFilter.type = 'lowpass';
       this.masterFilter.frequency.value = this.cutoffHz;
-      this.masterFilter.Q.value = 1.55;
+      this.masterFilter.Q.value = 0.75;
 
       this.masterGain = ctx.createGain();
       this.masterGain.gain.value = 0.0001;
 
       const compressor = ctx.createDynamicsCompressor();
-      compressor.threshold.value = -16;
-      compressor.knee.value = 18;
-      compressor.ratio.value = 4;
-      compressor.attack.value = 0.005;
-      compressor.release.value = 0.18;
+      compressor.threshold.value = -18;
+      compressor.knee.value = 24;
+      compressor.ratio.value = 3;
+      compressor.attack.value = 0.012;
+      compressor.release.value = 0.28;
 
       this.analyser = ctx.createAnalyser();
       this.analyser.fftSize = 1024;
-      this.analyser.smoothingTimeConstant = 0.84;
+      this.analyser.smoothingTimeConstant = 0.86;
       this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
       this.timeData = new Uint8Array(this.analyser.fftSize);
 
       this.padBus = ctx.createGain();
       this.arpBus = ctx.createGain();
       this.bassBus = ctx.createGain();
-      this.kickBus = ctx.createGain();
+      this.pulseBus = ctx.createGain();
 
-      this.delayNode = ctx.createDelay(1.2);
-      const delayFeedback = ctx.createGain();
-      delayFeedback.gain.value = 0.34;
-      const delayFilter = ctx.createBiquadFilter();
-      delayFilter.type = 'lowpass';
-      delayFilter.frequency.value = 2500;
-      const delayWet = ctx.createGain();
-      delayWet.gain.value = 0.35;
+      // Lush stereo algorithmic reverb wash through a warm low-pass filter
+      const reverbConvolver = ctx.createConvolver();
+      reverbConvolver.buffer = this.createLushImpulse(ctx, 3.2, 2.7);
+      const reverbWarmFilter = ctx.createBiquadFilter();
+      reverbWarmFilter.type = 'lowpass';
+      reverbWarmFilter.frequency.value = 1850;
+      this.reverbWetGain = ctx.createGain();
+      this.reverbWetGain.gain.value = PRESETS.atlantic.reverbWet;
 
-      this.arpBus.connect(this.delayNode);
-      this.padBus.connect(this.delayNode);
-      this.delayNode.connect(delayFilter);
-      delayFilter.connect(delayFeedback);
-      delayFeedback.connect(this.delayNode);
-      delayFilter.connect(delayWet);
-      delayWet.connect(this.masterFilter);
+      this.padBus.connect(reverbConvolver);
+      this.arpBus.connect(reverbConvolver);
+      reverbConvolver.connect(reverbWarmFilter);
+      reverbWarmFilter.connect(this.reverbWetGain);
+      this.reverbWetGain.connect(this.masterFilter);
 
+      // Warm stereo ping-pong delay
+      this.delayLeft = ctx.createDelay(1.5);
+      this.delayRight = ctx.createDelay(1.5);
+      const delayFilterL = ctx.createBiquadFilter();
+      const delayFilterR = ctx.createBiquadFilter();
+      delayFilterL.type = 'lowpass';
+      delayFilterR.type = 'lowpass';
+      delayFilterL.frequency.value = 1750;
+      delayFilterR.frequency.value = 1650;
+      const fbL = ctx.createGain();
+      const fbR = ctx.createGain();
+      fbL.gain.value = 0.36;
+      fbR.gain.value = 0.34;
+      this.delayWetGain = ctx.createGain();
+      this.delayWetGain.gain.value = PRESETS.atlantic.delayWet;
+
+      const merger = ctx.createChannelMerger(2);
+      this.arpBus.connect(this.delayLeft);
+      this.delayLeft.connect(delayFilterL);
+      delayFilterL.connect(fbL);
+      fbL.connect(this.delayRight);
+      this.delayRight.connect(delayFilterR);
+      delayFilterR.connect(fbR);
+      fbR.connect(this.delayLeft);
+
+      delayFilterL.connect(merger, 0, 0);
+      delayFilterR.connect(merger, 0, 1);
+      merger.connect(this.delayWetGain);
+      this.delayWetGain.connect(this.masterFilter);
+      this.delayWetGain.connect(reverbConvolver);
+
+      // Dry paths
       this.padBus.connect(this.masterFilter);
       this.arpBus.connect(this.masterFilter);
       this.bassBus.connect(this.masterFilter);
 
       this.masterFilter.connect(this.masterGain);
-      this.kickBus.connect(this.masterGain);
+      this.pulseBus.connect(this.masterGain);
 
       this.masterGain.connect(compressor);
       compressor.connect(this.analyser);
       this.analyser.connect(ctx.destination);
 
-      this.updateDelayTime();
+      this.updateSpatialMix();
     }
 
     getPreset() {
-      return PRESETS[this.presetKey] || PRESETS.deep;
+      return PRESETS[this.presetKey] || PRESETS.atlantic;
     }
 
-    updateDelayTime() {
-      if (!this.ctx || !this.delayNode) return;
-      const dottedEighth = (60 / this.getPreset().bpm) * 0.75;
-      this.delayNode.delayTime.setTargetAtTime(dottedEighth, this.ctx.currentTime, 0.04);
+    updateSpatialMix() {
+      if (!this.ctx) return;
+      const preset = this.getPreset();
+      const now = this.ctx.currentTime;
+      if (this.delayLeft && this.delayRight) {
+        const dottedEighth = (60 / preset.bpm) * 0.75;
+        this.delayLeft.delayTime.setTargetAtTime(dottedEighth, now, 0.06);
+        this.delayRight.delayTime.setTargetAtTime(dottedEighth * 1.06, now, 0.06);
+      }
+      if (this.reverbWetGain) {
+        this.reverbWetGain.gain.setTargetAtTime(preset.reverbWet, now, 0.08);
+      }
+      if (this.delayWetGain) {
+        this.delayWetGain.gain.setTargetAtTime(preset.delayWet, now, 0.08);
+      }
     }
 
     async start() {
@@ -331,11 +419,11 @@
 
       this.isPlaying = true;
       this.currentStep = 0;
-      this.nextNoteTime = this.ctx.currentTime + 0.05;
-      this.updateDelayTime();
+      this.nextNoteTime = this.ctx.currentTime + 0.06;
+      this.updateSpatialMix();
 
       this.masterGain.gain.cancelScheduledValues(this.ctx.currentTime);
-      this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.62), this.ctx.currentTime, 0.12);
+      this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.68), this.ctx.currentTime, 0.22);
 
       if (this.schedulerTimer) clearInterval(this.schedulerTimer);
       this.schedulerTimer = setInterval(() => this.schedule(), 25);
@@ -352,7 +440,7 @@
       if (this.ctx && this.masterGain) {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.06);
+        this.masterGain.gain.setTargetAtTime(0.0001, now, 0.08);
         setTimeout(() => {
           if (!this.isPlaying) {
             this.activeNodes.forEach((node) => {
@@ -367,27 +455,27 @@
               this.ctx.suspend().catch(() => {});
             }
           }
-        }, 250);
+        }, 320);
       }
     }
 
     setPreset(key) {
       if (!PRESETS[key]) return;
       this.presetKey = key;
-      this.updateDelayTime();
+      this.updateSpatialMix();
     }
 
     setCutoff(hz) {
-      this.cutoffHz = Math.max(320, Math.min(8000, Number(hz) || 2400));
+      this.cutoffHz = Math.max(360, Math.min(7200, Number(hz) || 2200));
       if (this.ctx && this.masterFilter) {
-        this.masterFilter.frequency.setTargetAtTime(this.cutoffHz, this.ctx.currentTime, 0.03);
+        this.masterFilter.frequency.setTargetAtTime(this.cutoffHz, this.ctx.currentTime, 0.04);
       }
     }
 
     setVolume(ratio) {
       this.volume = Math.max(0, Math.min(1, Number(ratio)));
       if (this.ctx && this.masterGain && this.isPlaying) {
-        this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.62), this.ctx.currentTime, 0.04);
+        this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.68), this.ctx.currentTime, 0.05);
       }
     }
 
@@ -395,7 +483,7 @@
       if (!this.isPlaying || !this.ctx) return;
       const preset = this.getPreset();
       const stepDuration = 60 / preset.bpm / 4;
-      const lookahead = 0.14;
+      const lookahead = 0.16;
 
       while (this.nextNoteTime < this.ctx.currentTime + lookahead) {
         this.triggerStep(this.currentStep, this.nextNoteTime, stepDuration, preset);
@@ -416,117 +504,227 @@
       const chord = preset.chords[barIndex];
       const bassFreq = preset.bass[barIndex];
 
-      if (stepInBar % 4 === 0) {
-        this.playKick(time);
+      // 1. Optional gentle low-passed pulse (zero percussion in Atlantic Drift!)
+      if (preset.pulseStyle !== 'none' && stepInBar % 4 === 0) {
+        this.playGentlePulse(time, preset.pulseStyle);
+        const duckFloor = preset.pulseStyle === 'heartbeat' ? 0.84 : 0.72;
         this.padBus.gain.cancelScheduledValues(time);
-        this.padBus.gain.setValueAtTime(0.62, time);
-        this.padBus.gain.exponentialRampToValueAtTime(1.0, time + stepDur * 3.1);
+        this.padBus.gain.setValueAtTime(duckFloor, time);
+        this.padBus.gain.exponentialRampToValueAtTime(1.0, time + stepDur * 3.3);
       }
 
+      // 2. Lush slow-breathing pad chord on bar downbeat
       if (stepInBar === 0) {
-        this.playPadChord(chord, time, stepDur * 16, preset.padGain);
+        this.playWarmPad(chord, time, stepDur * 16, preset.padGain);
       }
 
-      if (stepInBar === 0 || stepInBar === 6 || stepInBar === 10 || stepInBar === 14) {
-        this.playBassNote(bassFreq, time, stepDur * 2.4);
+      // 3. Velvety sub-bass foundation
+      if (preset.pulseStyle === 'none') {
+        if (stepInBar === 0 || stepInBar === 8) {
+          this.playWarmBass(bassFreq, time, stepDur * 7.8, preset.bassGain);
+        }
+      } else if (stepInBar === 0 || stepInBar === 6 || stepInBar === 10 || stepInBar === 14) {
+        this.playWarmBass(bassFreq, time, stepDur * 2.8, preset.bassGain);
       }
 
-      const noteIdx = preset.arpPattern[stepInBar] % chord.length;
-      const arpFreq = chord[noteIdx] * (stepInBar % 8 === 7 ? preset.arpOctave * 1.5 : preset.arpOctave);
-      const accent = stepInBar % 4 === 0 ? 1.0 : stepInBar % 2 === 0 ? 0.82 : 0.64;
-      this.playArpPluck(arpFreq, time, preset.arpDecay, preset.arpGain * accent);
+      // 4. Expressive melodic motif / felt-bell arpeggio
+      const motifIdx = preset.motif[stepInBar];
+      if (motifIdx >= 0) {
+        const noteFreq = chord[motifIdx % chord.length] * preset.arpOctave;
+        const vel = preset.velocities[stepInBar] || 0.75;
+        const panPos = Math.sin(step * 0.55) * 0.42;
+        this.playMelodicVoice(noteFreq, time, preset.arpDecay, preset.arpGain * vel, preset.voiceStyle, panPos);
+      }
+
+      // 5. Delicate upper-octave shimmer bell on ambient preset for emotional bloom
+      if (preset.pulseStyle === 'none' && (stepInBar === 4 || stepInBar === 12)) {
+        const bellNote = chord[(barIndex + (stepInBar === 4 ? 4 : 2)) % chord.length] * 4;
+        if (bellNote < 1400) {
+          this.playMelodicVoice(bellNote, time, 1.5, preset.arpGain * 0.34, 'bell', stepInBar === 4 ? -0.35 : 0.35);
+        }
+      }
     }
 
-    playKick(time) {
+    playGentlePulse(time, style) {
       const ctx = this.ctx;
       const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(115, time);
-      osc.frequency.exponentialRampToValueAtTime(42, time + 0.085);
+      const startFreq = style === 'heartbeat' ? 76 : 98;
+      const endFreq = style === 'heartbeat' ? 38 : 42;
+      osc.frequency.setValueAtTime(startFreq, time);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, time + 0.095);
 
-      gain.gain.setValueAtTime(0.001, time);
-      gain.gain.linearRampToValueAtTime(0.3, time + 0.005);
-      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(style === 'heartbeat' ? 130 : 175, time);
 
-      osc.connect(gain);
-      gain.connect(this.kickBus);
+      const peak = style === 'heartbeat' ? 0.16 : 0.22;
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.linearRampToValueAtTime(peak, time + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(this.pulseBus);
       osc.start(time);
-      this.registerOsc(osc, time + 0.24);
+      this.registerOsc(osc, time + 0.27);
     }
 
-    playPadChord(freqs, time, duration, baseGain) {
+    playWarmPad(freqs, time, duration, baseGain) {
       const ctx = this.ctx;
-      const perVoice = baseGain / freqs.length;
+      const voiceGain = baseGain / freqs.length;
+      const attack = Math.min(1.25, duration * 0.34);
+      const release = Math.min(1.4, duration * 0.42);
 
-      freqs.slice(0, 4).forEach((freq, idx) => {
-        [-5, 5].forEach((detuneCents) => {
+      // Shared warm voice filter so saw layer stays silky, never harsh
+      const padFilter = ctx.createBiquadFilter();
+      padFilter.type = 'lowpass';
+      padFilter.frequency.setValueAtTime(760, time);
+      padFilter.frequency.linearRampToValueAtTime(Math.min(1550, this.cutoffHz * 0.72), time + duration * 0.55);
+      padFilter.frequency.linearRampToValueAtTime(680, time + duration + release);
+      padFilter.Q.value = 0.6;
+      padFilter.connect(this.padBus);
+
+      freqs.forEach((freq, idx) => {
+        const layers =
+          idx < 2
+            ? [
+                { type: 'sine', detune: -4, amp: 0.55 },
+                { type: 'triangle', detune: 5, amp: 0.42 },
+              ]
+            : [
+                { type: 'triangle', detune: -6, amp: 0.45 },
+                { type: 'sawtooth', detune: 6, amp: 0.22 },
+              ];
+
+        layers.forEach((layer) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
-          osc.type = idx === 0 ? 'triangle' : 'sawtooth';
+          osc.type = layer.type;
           osc.frequency.setValueAtTime(freq, time);
-          osc.detune.setValueAtTime(detuneCents, time);
+          osc.detune.setValueAtTime(layer.detune, time);
 
+          const targetLevel = voiceGain * layer.amp;
           gain.gain.setValueAtTime(0.0001, time);
-          gain.gain.linearRampToValueAtTime(perVoice * 0.55, time + 0.55);
-          gain.gain.setValueAtTime(perVoice * 0.52, time + Math.max(0.7, duration - 0.55));
-          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration + 0.2);
+          gain.gain.linearRampToValueAtTime(targetLevel, time + attack);
+          gain.gain.setValueAtTime(targetLevel * 0.94, time + Math.max(attack + 0.1, duration - 0.35));
+          gain.gain.exponentialRampToValueAtTime(0.0001, time + duration + release);
 
           osc.connect(gain);
-          gain.connect(this.padBus);
+          gain.connect(padFilter);
           osc.start(time);
-          this.registerOsc(osc, time + duration + 0.25);
+          this.registerOsc(osc, time + duration + release + 0.08);
         });
       });
     }
 
-    playBassNote(freq, time, duration) {
+    playWarmBass(freq, time, duration, level) {
       const ctx = this.ctx;
-      const osc = ctx.createOscillator();
+      const oscSub = ctx.createOscillator();
+      const oscWarm = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
 
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, time);
+      oscSub.type = 'sine';
+      oscSub.frequency.setValueAtTime(freq, time);
+
+      oscWarm.type = 'triangle';
+      oscWarm.frequency.setValueAtTime(freq * 2, time);
+      const warmMix = ctx.createGain();
+      warmMix.gain.value = 0.22;
 
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(340, time);
-      filter.frequency.exponentialRampToValueAtTime(115, time + duration);
+      filter.frequency.setValueAtTime(240, time);
+      filter.frequency.exponentialRampToValueAtTime(110, time + duration);
 
       gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(0.24, time + 0.014);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      gain.gain.linearRampToValueAtTime(level, time + 0.045);
+      gain.gain.setValueAtTime(level * 0.88, time + Math.max(0.08, duration * 0.65));
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration + 0.18);
 
-      osc.connect(filter);
+      oscSub.connect(filter);
+      oscWarm.connect(warmMix);
+      warmMix.connect(filter);
       filter.connect(gain);
       gain.connect(this.bassBus);
-      osc.start(time);
-      this.registerOsc(osc, time + duration + 0.04);
+
+      oscSub.start(time);
+      oscWarm.start(time);
+      this.registerOsc(oscSub, time + duration + 0.22);
+      this.registerOsc(oscWarm, time + duration + 0.22);
     }
 
-    playArpPluck(freq, time, decay, level) {
+    playMelodicVoice(freq, time, decay, level, style, panPos) {
       const ctx = this.ctx;
-      const osc = ctx.createOscillator();
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
       const filter = ctx.createBiquadFilter();
       const gain = ctx.createGain();
+      const overtoneGain = ctx.createGain();
 
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, time);
+      if (style === 'bell') {
+        osc1.type = 'sine';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq * 2, time);
+        overtoneGain.gain.value = 0.14;
+      } else if (style === 'felt') {
+        // Warm felt-piano / soft celesta hybrid
+        osc1.type = 'triangle';
+        osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq * 2, time);
+        osc1.detune.setValueAtTime(-3, time);
+        overtoneGain.gain.value = 0.22;
+      } else if (style === 'warmPluck') {
+        osc1.type = 'triangle';
+        osc2.type = 'sawtooth';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq, time);
+        osc2.detune.setValueAtTime(7, time);
+        overtoneGain.gain.value = 0.24;
+      } else {
+        // Shimmer melodic trance pluck (silky low-passed)
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(freq, time);
+        osc2.frequency.setValueAtTime(freq * 2, time);
+        osc1.detune.setValueAtTime(-6, time);
+        overtoneGain.gain.value = 0.28;
+      }
 
+      const startCut = style === 'felt' || style === 'bell' ? Math.min(2600, this.cutoffHz * 1.1) : Math.min(3800, this.cutoffHz * 1.3);
+      const endCut = Math.max(360, this.cutoffHz * 0.28);
       filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(Math.min(5400, this.cutoffHz * 1.45), time);
-      filter.frequency.exponentialRampToValueAtTime(Math.max(420, this.cutoffHz * 0.35), time + decay);
-      filter.Q.value = 2.0;
+      filter.frequency.setValueAtTime(startCut, time);
+      filter.frequency.exponentialRampToValueAtTime(endCut, time + decay);
+      filter.Q.value = style === 'shimmer' ? 1.35 : 0.85;
 
+      const attack = style === 'felt' || style === 'bell' ? 0.022 : 0.01;
       gain.gain.setValueAtTime(0.0001, time);
-      gain.gain.linearRampToValueAtTime(level, time + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, time + decay + 0.06);
+      gain.gain.linearRampToValueAtTime(level, time + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + decay + 0.16);
 
-      osc.connect(filter);
+      osc1.connect(filter);
+      osc2.connect(overtoneGain);
+      overtoneGain.connect(filter);
       filter.connect(gain);
-      gain.connect(this.arpBus);
-      osc.start(time);
-      this.registerOsc(osc, time + decay + 0.1);
+
+      if (typeof ctx.createStereoPanner === 'function') {
+        const panner = ctx.createStereoPanner();
+        panner.pan.setValueAtTime(panPos || 0, time);
+        gain.connect(panner);
+        panner.connect(this.arpBus);
+      } else {
+        gain.connect(this.arpBus);
+      }
+
+      osc1.start(time);
+      osc2.start(time);
+      this.registerOsc(osc1, time + decay + 0.22);
+      this.registerOsc(osc2, time + decay + 0.22);
     }
 
     sample() {
@@ -573,14 +771,34 @@
   const synth = new TranceSynthEngine();
 
   /* ------------------------------------------------------------------------
-     Minimal Top-Bar Synth Pill & Popover Controls
+     Minimal Top-Bar Audio Pill & 2-Tab Popover (Synth | Track Lazy Embed)
      ------------------------------------------------------------------------ */
+  const TRACK_EMBEDS = {
+    spotify: {
+      title: 'Jaytech — Atlantic (Ambient Revisit) on Spotify',
+      src: 'https://open.spotify.com/embed/album/1QDMp2kI6ZkqXhL0T4uwuw?utm_source=generator&theme=0',
+      height: '152',
+      allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture',
+    },
+    youtube: {
+      title: 'Jaytech — Atlantic (Ambient Revisit) on YouTube',
+      src: 'https://www.youtube.com/embed/m5zA8WIEj20?rel=0&modestbranding=1',
+      height: '156',
+      allow: 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+    },
+  };
+
   const synthPillGroup = document.getElementById('synth-pill-group');
   const synthToggleBtn = document.getElementById('synth-toggle-btn');
   const synthPillLabel = document.getElementById('synth-pill-label');
   const synthPopoverBtn = document.getElementById('synth-popover-btn');
   const synthPopover = document.getElementById('synth-popover');
   const popoverState = document.getElementById('popover-state');
+  const audioTabBtns = Array.from(document.querySelectorAll('[data-audio-tab]'));
+  const panelSynth = document.getElementById('audio-panel-synth');
+  const panelTrack = document.getElementById('audio-panel-track');
+  const trackSourceBtns = Array.from(document.querySelectorAll('[data-track-source]'));
+  const trackEmbedHost = document.getElementById('track-embed-host');
   const presetBtns = Array.from(document.querySelectorAll('.preset-btn[data-preset]'));
   const filterSlider = document.getElementById('filter-slider');
   const filterValue = document.getElementById('filter-value');
@@ -588,6 +806,39 @@
   const volumeValue = document.getElementById('volume-value');
   const communitySynthBtn = document.getElementById('community-synth-btn');
   const communitySynthLabel = document.getElementById('community-synth-label');
+  const communityTrackBtn = document.getElementById('community-track-btn');
+
+  let activeAudioTab = 'synth';
+  let activeTrackSource = 'spotify';
+  let mountedTrackSource = null;
+
+  function mountTrackEmbed(sourceKey) {
+    if (!trackEmbedHost) return;
+    const cfg = TRACK_EMBEDS[sourceKey] || TRACK_EMBEDS.spotify;
+    if (mountedTrackSource === sourceKey && trackEmbedHost.querySelector('iframe')) return;
+
+    trackEmbedHost.textContent = '';
+    trackEmbedHost.classList.toggle('is-youtube', sourceKey === 'youtube');
+
+    const iframe = document.createElement('iframe');
+    iframe.title = cfg.title;
+    iframe.src = cfg.src;
+    iframe.height = cfg.height;
+    iframe.loading = 'lazy';
+    iframe.allow = cfg.allow;
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+
+    trackEmbedHost.appendChild(iframe);
+    mountedTrackSource = sourceKey;
+  }
+
+  function clearTrackEmbed() {
+    if (!trackEmbedHost) return;
+    trackEmbedHost.textContent = '';
+    trackEmbedHost.classList.remove('is-youtube');
+    mountedTrackSource = null;
+  }
 
   function syncSynthUI() {
     const playing = synth.isPlaying;
@@ -598,8 +849,13 @@
     if (synthPillLabel) synthPillLabel.textContent = playing ? `${preset.bpm} BPM` : 'Synth';
 
     if (popoverState) {
-      popoverState.textContent = playing ? `LIVE · ${preset.bpm} BPM` : `IDLE · ${preset.bpm} BPM`;
-      popoverState.classList.toggle('is-live', playing);
+      if (activeAudioTab === 'track') {
+        popoverState.textContent = `TRACK · ${activeTrackSource.toUpperCase()}`;
+        popoverState.classList.add('is-live');
+      } else {
+        popoverState.textContent = playing ? `LIVE · ${preset.bpm} BPM` : `IDLE · ${preset.bpm} BPM`;
+        popoverState.classList.toggle('is-live', playing);
+      }
     }
 
     if (communitySynthBtn) {
@@ -608,15 +864,59 @@
     }
     if (communitySynthLabel) {
       communitySynthLabel.textContent = playing
-        ? `Stop ambient trance synth (${preset.bpm} BPM)`
-        : 'Play ambient trance synth';
+        ? `Stop melodic ambient synth (${preset.bpm} BPM)`
+        : 'Play melodic ambient synth';
     }
+  }
+
+  function setAudioTab(tab) {
+    const nextTab = tab === 'track' ? 'track' : 'synth';
+    activeAudioTab = nextTab;
+
+    audioTabBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-audio-tab') === nextTab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (panelSynth) panelSynth.hidden = nextTab !== 'synth';
+    if (panelTrack) panelTrack.hidden = nextTab !== 'track';
+
+    if (nextTab === 'track') {
+      // Pause Web Audio synth automatically to avoid clashing audio with embedded track
+      if (synth.isPlaying) {
+        synth.stop();
+      }
+      mountTrackEmbed(activeTrackSource);
+    } else {
+      resizeScopeCanvas();
+    }
+
+    syncSynthUI();
+  }
+
+  function setTrackSource(sourceKey) {
+    if (!TRACK_EMBEDS[sourceKey]) return;
+    activeTrackSource = sourceKey;
+    trackSourceBtns.forEach((btn) => {
+      const active = btn.getAttribute('data-track-source') === sourceKey;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    if (activeAudioTab === 'track') {
+      mountTrackEmbed(sourceKey);
+    }
+    syncSynthUI();
   }
 
   async function toggleSynth() {
     if (synth.isPlaying) {
       synth.stop();
     } else {
+      clearTrackEmbed();
+      if (activeAudioTab === 'track') {
+        setAudioTab('synth');
+      }
       await synth.start();
     }
     syncSynthUI();
@@ -626,13 +926,33 @@
     if (!synthPopover || !synthPopoverBtn) return;
     synthPopover.hidden = !open;
     synthPopoverBtn.setAttribute('aria-expanded', String(open));
-    if (open) {
+    if (open && activeAudioTab === 'synth') {
       resizeScopeCanvas();
     }
   }
 
   if (synthToggleBtn) synthToggleBtn.addEventListener('click', toggleSynth);
   if (communitySynthBtn) communitySynthBtn.addEventListener('click', toggleSynth);
+
+  if (communityTrackBtn) {
+    communityTrackBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setPopoverOpen(true);
+      setAudioTab('track');
+    });
+  }
+
+  audioTabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setAudioTab(btn.getAttribute('data-audio-tab'));
+    });
+  });
+
+  trackSourceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setTrackSource(btn.getAttribute('data-track-source'));
+    });
+  });
 
   if (synthPopoverBtn && synthPopover) {
     synthPopoverBtn.addEventListener('click', (e) => {
@@ -641,7 +961,12 @@
     });
 
     document.addEventListener('click', (e) => {
-      if (!synthPopover.hidden && !synthPopover.contains(e.target) && !synthPillGroup.contains(e.target)) {
+      if (
+        !synthPopover.hidden &&
+        !synthPopover.contains(e.target) &&
+        !synthPillGroup.contains(e.target) &&
+        !(communityTrackBtn && communityTrackBtn.contains(e.target))
+      ) {
         setPopoverOpen(false);
       }
     });
@@ -715,7 +1040,7 @@
   }
 
   function resizeScopeCanvas() {
-    if (!scopeCanvas || !scopeCtx || (synthPopover && synthPopover.hidden)) return;
+    if (!scopeCanvas || !scopeCtx || (synthPopover && synthPopover.hidden) || (panelSynth && panelSynth.hidden)) return;
     const rect = scopeCanvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -932,7 +1257,7 @@
   }
 
   function drawPopoverScope(t, audio, palette) {
-    if (!scopeCtx || !synthPopover || synthPopover.hidden || scopeW <= 0 || scopeH <= 0) return;
+    if (!scopeCtx || !synthPopover || synthPopover.hidden || (panelSynth && panelSynth.hidden) || scopeW <= 0 || scopeH <= 0) return;
 
     scopeCtx.clearRect(0, 0, scopeW, scopeH);
     const midY = scopeH * 0.5;

@@ -78,59 +78,87 @@
         </nav>
 
         <div class="topbar-tools">
-          <!-- Minimal Progressive Trance Synth Pill + Popover -->
+          <!-- Minimal Melodic Ambient Synth Pill + Popover -->
           <div id="synth-pill-group" class="synth-pill-group">
-            <button id="synth-toggle-btn" class="synth-toggle-btn" type="button" aria-pressed="false" title="Toggle progressive trance synthesizer">
+            <button id="synth-toggle-btn" class="synth-toggle-btn" type="button" aria-pressed="false" title="Toggle melodic ambient synthesizer">
               <span class="synth-eq" aria-hidden="true"><i></i><i></i><i></i></span>
               <span id="synth-pill-label">Synth</span>
             </button>
-            <button id="synth-popover-btn" class="synth-popover-btn" type="button" aria-expanded="false" aria-controls="synth-popover" aria-label="Open synth controls">
+            <button id="synth-popover-btn" class="synth-popover-btn" type="button" aria-expanded="false" aria-controls="synth-popover" aria-label="Open audio controls">
               <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.5 4.5L6 8l3.5-3.5"/>
               </svg>
             </button>
           </div>
 
-          <div id="synth-popover" class="synth-popover" role="dialog" aria-label="Ambient trance synth controls" hidden>
+          <div id="synth-popover" class="synth-popover" role="dialog" aria-label="Melodic ambient audio controls" hidden>
             <div class="popover-head">
-              <span class="popover-title">❯ trance-synth</span>
-              <span id="popover-state" class="popover-state">IDLE · 124 BPM</span>
+              <span class="popover-title">❯ melodic-audio</span>
+              <span id="popover-state" class="popover-state">IDLE · 96 BPM</span>
             </div>
 
-            <canvas id="popover-scope" class="popover-scope" aria-hidden="true"></canvas>
+            <div class="popover-tabs" role="tablist" aria-label="Audio source">
+              <button type="button" id="tab-synth" class="popover-tab is-active" role="tab" data-audio-tab="synth" aria-selected="true" aria-controls="audio-panel-synth">Synth</button>
+              <button type="button" id="tab-track" class="popover-tab" role="tab" data-audio-tab="track" aria-selected="false" aria-controls="audio-panel-track">Track</button>
+            </div>
 
-            <div class="popover-group">
-              <div class="popover-label"><span>PRESET</span></div>
-              <div class="preset-list" role="group" aria-label="Synthesizer preset">
-                <button type="button" class="preset-btn is-active" data-preset="deep" aria-pressed="true">
-                  <span>Deep Progressive</span><span>124 BPM</span>
-                </button>
-                <button type="button" class="preset-btn" data-preset="melodic" aria-pressed="false">
-                  <span>Melodic Pulse</span><span>132 BPM</span>
-                </button>
-                <button type="button" class="preset-btn" data-preset="nocturne" aria-pressed="false">
-                  <span>Nocturne Arp</span><span>138 BPM</span>
-                </button>
+            <div id="audio-panel-synth" class="popover-panel" role="tabpanel" aria-labelledby="tab-synth">
+              <canvas id="popover-scope" class="popover-scope" aria-hidden="true"></canvas>
+
+              <div class="popover-group">
+                <div class="popover-label"><span>PRESET</span></div>
+                <div class="preset-list" role="group" aria-label="Synthesizer preset">
+                  <button type="button" class="preset-btn is-active" data-preset="atlantic" aria-pressed="true">
+                    <span>Atlantic Drift</span><span>96 BPM</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="dusk" aria-pressed="false">
+                    <span>Anjuna Dusk</span><span>118 BPM</span>
+                  </button>
+                  <button type="button" class="preset-btn" data-preset="nocturne" aria-pressed="false">
+                    <span>Nocturne Melodic</span><span>128 BPM</span>
+                  </button>
+                </div>
+              </div>
+
+              <label class="popover-group" for="filter-slider">
+                <span class="popover-label">
+                  <span>WARMTH / FILTER</span>
+                  <span id="filter-value" class="popover-val">2200 Hz</span>
+                </span>
+                <input id="filter-slider" type="range" min="360" max="7200" step="20" value="2200">
+              </label>
+
+              <label class="popover-group" for="volume-slider">
+                <span class="popover-label">
+                  <span>VOLUME</span>
+                  <span id="volume-value" class="popover-val">58%</span>
+                </span>
+                <input id="volume-slider" type="range" min="0" max="100" step="1" value="58">
+              </label>
+
+              <p class="popover-note">Lush melodic Web Audio synth · warm reverb wash · feeds live FFT into the scroll-reactive canvas.</p>
+            </div>
+
+            <div id="audio-panel-track" class="popover-panel" role="tabpanel" aria-labelledby="tab-track" hidden>
+              <div class="track-header">
+                <div>
+                  <div class="track-name">Jaytech — Atlantic (Ambient Revisit)</div>
+                  <div class="track-sub">Anjunachill · B♭ Major Ambient</div>
+                </div>
+              </div>
+
+              <div class="source-switch" role="group" aria-label="Embed player source">
+                <button type="button" class="source-btn is-active" data-track-source="spotify" aria-pressed="true">Spotify</button>
+                <button type="button" class="source-btn" data-track-source="youtube" aria-pressed="false">YouTube</button>
+              </div>
+
+              <div id="track-embed-host" class="track-embed-host" aria-live="polite"></div>
+
+              <div class="track-links">
+                <a href="https://open.spotify.com/album/1QDMp2kI6ZkqXhL0T4uwuw" target="_blank" rel="noopener noreferrer" class="text-link">Spotify ↗</a>
+                <a href="https://www.youtube.com/watch?v=m5zA8WIEj20" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">YouTube ↗</a>
               </div>
             </div>
-
-            <label class="popover-group" for="filter-slider">
-              <span class="popover-label">
-                <span>FILTER CUTOFF</span>
-                <span id="filter-value" class="popover-val">2400 Hz</span>
-              </span>
-              <input id="filter-slider" type="range" min="320" max="8000" step="20" value="2400">
-            </label>
-
-            <label class="popover-group" for="volume-slider">
-              <span class="popover-label">
-                <span>VOLUME</span>
-                <span id="volume-value" class="popover-val">55%</span>
-              </span>
-              <input id="volume-slider" type="range" min="0" max="100" step="1" value="55">
-            </label>
-
-            <p class="popover-note">Web Audio progressive synth · feeds live FFT energy into the scroll-reactive canvas.</p>
           </div>
 
           <button id="skin-toggle" class="skin-toggle-btn" type="button" aria-pressed="false" aria-label="Switch visual skin between Claude and Hermes" title="Switch visual skin (Claude / Hermes)">
@@ -270,9 +298,9 @@
             </div>
             <div class="tl-role">Data &amp; AI Engineer</div>
             <ul class="tl-bullets">
+              <li><strong>F-16 Aircraft Predictive Maintenance:</strong> Extracted, transformed, and modeled large F-16 aircraft parts, maintenance, and logistics datasets in Azure Databricks and SQL Server alongside a data scientist for a federal defense aviation program — building operational Power BI dashboards tracking fleet locations, readiness status, and maintenance cycles to maximize aircraft uptime.</li>
               <li><strong>Applied Computer Vision &amp; Audio NLP:</strong> Built a Custom Vision defect-classification model achieving 92%+ precision/recall on underground utility infrastructure (concrete, steel, and brick) for a major metro energy utility, and an automated audio transcription &amp; sentiment/speaker-ID NLP pipeline for a national brokerage firm.</li>
-              <li><strong>Cloud Lakehouse &amp; IoT Analytics:</strong> Orchestrated Azure Data Factory and Azure Databricks (PySpark) ETL/ELT pipelines for a statewide healthcare analytics platform, predictive aircraft-maintenance analytics for a federal defense aviation program, and Azure Digital Twins + Stream Analytics telemetry for connected commercial beverage equipment.</li>
-              <li><strong>Enterprise BI &amp; Database Modernization:</strong> Architected global Power BI governance and executive reporting for a Fortune 100 retailer (training 300+ practitioners across 10+ US &amp; Europe workshops), a global pharmaceutical laboratory, and a multinational reinsurance brokerage; led an Oracle-to-SQL Server migration with bidirectional replication for a global wealth-advisory firm.</li>
+              <li><strong>Cloud Lakehouse, IoT &amp; Enterprise BI:</strong> Orchestrated Azure Data Factory and Azure Databricks (PySpark) ETL/ELT pipelines for a statewide healthcare analytics platform and Azure Digital Twins + Stream Analytics telemetry for connected commercial beverage equipment; architected global Power BI governance and executive reporting for a Fortune 100 retailer (training 300+ practitioners across 10+ US &amp; Europe workshops), a global pharmaceutical laboratory, and a multinational reinsurance brokerage; led an Oracle-to-SQL Server migration with bidirectional replication for a global wealth-advisory firm.</li>
             </ul>
           </div>
         </li>
@@ -617,14 +645,19 @@
           <div class="ed-body">
             <p>
               <strong>Big Brothers Big Sisters</strong> Leadership Council, <strong>Youth Hockey Coach</strong>,
-              snowboarding, and deep love for <strong>progressive &amp; melodic trance</strong> (artists like
-              <strong>Marsh</strong>) and the intersection of AI and musical craft. Also putting together a
+              snowboarding, and deep love for <strong>melodic &amp; ambient trance</strong> (artists like
+              <strong>Jaytech</strong> — <em>"Atlantic (Ambient Revisit)"</em> — and <strong>Marsh</strong>) and the
+              intersection of AI and musical craft. Also putting together a
               <a href="travel/" class="text-link">map of favorite places traveled →</a>
             </p>
             <div class="ed-actions">
               <button id="community-synth-btn" type="button" class="synth-inline-btn" aria-pressed="false">
                 <span aria-hidden="true">▶</span>
-                <span id="community-synth-label">Play ambient trance synth</span>
+                <span id="community-synth-label">Play melodic ambient synth</span>
+              </button>
+              <button id="community-track-btn" type="button" class="synth-inline-btn synth-inline-btn-secondary">
+                <span aria-hidden="true">♪</span>
+                <span>Listen: Jaytech — Atlantic (Ambient Revisit)</span>
               </button>
             </div>
           </div>
