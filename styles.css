@@ -508,19 +508,20 @@ input {
 }
 
 .sidebar-links {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+  display: flex;
+  gap: 5px;
 }
 
 .ext-chip {
+  flex: 1 1 auto;
   text-align: center;
-  padding: 5px 4px;
+  padding: 5px 6px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--panel);
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
+  white-space: nowrap;
   color: var(--text-secondary);
   transition: border-color 0.15s ease, color 0.15s ease;
 }
