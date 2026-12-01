@@ -73,12 +73,11 @@
 
         <div class="topbar-tools">
           <div id="synth-pill-group" class="synth-pill-group">
-            <button id="synth-toggle-btn" class="synth-toggle-btn" type="button" aria-pressed="false" title="Toggle melodic ambient synthesizer">
+            <button id="audio-pill-btn" class="audio-pill-btn" type="button" aria-expanded="false" aria-controls="synth-popover" title="Listen to Jaytech — Atlantic (Ambient Revisit) or play live ambient synth">
+              <span class="pill-note" aria-hidden="true">♪</span>
               <span class="synth-eq" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span id="synth-pill-label">Synth</span>
-            </button>
-            <button id="synth-popover-btn" class="synth-popover-btn" type="button" aria-expanded="false" aria-controls="synth-popover" aria-label="Open audio controls">
-              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <span id="synth-pill-label" class="pill-label">Atlantic</span>
+              <svg class="pill-chevron" viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.5 4.5L6 8l3.5-3.5"/>
               </svg>
             </button>
@@ -87,15 +86,41 @@
           <div id="synth-popover" class="synth-popover" role="dialog" aria-label="Melodic ambient audio controls" hidden>
             <div class="popover-head">
               <span class="popover-title">❯ melodic-audio</span>
-              <span id="popover-state" class="popover-state">IDLE · 96 BPM</span>
+              <span id="popover-state" class="popover-state is-live">TRACK · SPOTIFY</span>
             </div>
 
             <div class="popover-tabs" role="tablist" aria-label="Audio source">
-              <button type="button" id="tab-synth" class="popover-tab is-active" role="tab" data-audio-tab="synth" aria-selected="true" aria-controls="audio-panel-synth">Synth</button>
-              <button type="button" id="tab-track" class="popover-tab" role="tab" data-audio-tab="track" aria-selected="false" aria-controls="audio-panel-track">Track</button>
+              <button type="button" id="tab-track" class="popover-tab is-active" role="tab" data-audio-tab="track" aria-selected="true" aria-controls="audio-panel-track">Track</button>
+              <button type="button" id="tab-synth" class="popover-tab" role="tab" data-audio-tab="synth" aria-selected="false" aria-controls="audio-panel-synth">Synth</button>
             </div>
 
-            <div id="audio-panel-synth" class="popover-panel" role="tabpanel" aria-labelledby="tab-synth">
+            <div id="audio-panel-track" class="popover-panel" role="tabpanel" aria-labelledby="tab-track">
+              <div class="track-header">
+                <div>
+                  <div class="track-name">Jaytech — Atlantic (Ambient Revisit)</div>
+                  <div class="track-sub">Anjunachill · B♭ Major Ambient</div>
+                </div>
+              </div>
+
+              <div class="source-switch" role="group" aria-label="Embed player source">
+                <button type="button" class="source-btn is-active" data-track-source="spotify" aria-pressed="true">Spotify</button>
+                <button type="button" class="source-btn" data-track-source="youtube" aria-pressed="false">YouTube</button>
+              </div>
+
+              <div id="track-embed-host" class="track-embed-host" aria-live="polite"></div>
+
+              <div class="track-links">
+                <a href="https://open.spotify.com/album/1QDMp2kI6ZkqXhL0T4uwuw" target="_blank" rel="noopener noreferrer" class="text-link">Spotify ↗</a>
+                <a href="https://www.youtube.com/watch?v=m5zA8WIEj20" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">YouTube ↗</a>
+              </div>
+            </div>
+
+            <div id="audio-panel-synth" class="popover-panel" role="tabpanel" aria-labelledby="tab-synth" hidden>
+              <button id="synth-play-btn" type="button" class="synth-play-btn" aria-pressed="false">
+                <span id="synth-play-icon" aria-hidden="true">▶</span>
+                <span id="synth-play-label">Play Synth</span>
+              </button>
+
               <canvas id="popover-scope" class="popover-scope" aria-hidden="true"></canvas>
 
               <div class="popover-group">
@@ -130,27 +155,6 @@
               </label>
 
               <p class="popover-note">Lush melodic Web Audio synth · warm reverb wash · feeds live FFT into the scroll-reactive canvas.</p>
-            </div>
-
-            <div id="audio-panel-track" class="popover-panel" role="tabpanel" aria-labelledby="tab-track" hidden>
-              <div class="track-header">
-                <div>
-                  <div class="track-name">Jaytech — Atlantic (Ambient Revisit)</div>
-                  <div class="track-sub">Anjunachill · B♭ Major Ambient</div>
-                </div>
-              </div>
-
-              <div class="source-switch" role="group" aria-label="Embed player source">
-                <button type="button" class="source-btn is-active" data-track-source="spotify" aria-pressed="true">Spotify</button>
-                <button type="button" class="source-btn" data-track-source="youtube" aria-pressed="false">YouTube</button>
-              </div>
-
-              <div id="track-embed-host" class="track-embed-host" aria-live="polite"></div>
-
-              <div class="track-links">
-                <a href="https://open.spotify.com/album/1QDMp2kI6ZkqXhL0T4uwuw" target="_blank" rel="noopener noreferrer" class="text-link">Spotify ↗</a>
-                <a href="https://www.youtube.com/watch?v=m5zA8WIEj20" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">YouTube ↗</a>
-              </div>
             </div>
           </div>
 

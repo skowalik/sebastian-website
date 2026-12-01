@@ -506,7 +506,7 @@ input {
   position: relative;
 }
 
-/* Minimal Trance Synth Pill + Popover */
+/* Minimal Melodic Audio Pill + Popover */
 .synth-pill-group {
   display: inline-flex;
   align-items: center;
@@ -518,19 +518,22 @@ input {
 }
 
 .synth-pill-group:hover,
+.synth-pill-group.is-open,
 .synth-pill-group.is-playing {
   border-color: var(--border-strong);
 }
 
-.synth-pill-group.is-playing {
+.synth-pill-group.is-playing,
+.synth-pill-group.is-open {
   background: var(--accent-soft);
 }
 
-.synth-toggle-btn {
+.audio-pill-btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 9px 4px 10px;
+  height: 28px;
+  padding: 0 10px;
   border: none;
   background: transparent;
   font-family: var(--font-mono);
@@ -539,18 +542,35 @@ input {
   color: var(--text-secondary);
   cursor: pointer;
   white-space: nowrap;
+  transition: color 0.15s ease;
 }
 
-.synth-pill-group.is-playing .synth-toggle-btn {
+.audio-pill-btn:hover,
+.synth-pill-group.is-open .audio-pill-btn,
+.synth-pill-group.is-playing .audio-pill-btn {
   color: var(--accent);
 }
 
+.pill-note {
+  color: var(--accent);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.synth-pill-group.is-playing .pill-note {
+  display: none;
+}
+
 .synth-eq {
-  display: inline-flex;
+  display: none;
   align-items: flex-end;
   gap: 2px;
   height: 11px;
   width: 11px;
+}
+
+.synth-pill-group.is-playing .synth-eq {
+  display: inline-flex;
 }
 
 .synth-eq i {
@@ -558,28 +578,17 @@ input {
   width: 2px;
   height: 4px;
   border-radius: 1px;
-  background: var(--text-muted);
-  transition: background-color 0.15s ease;
-}
-
-.synth-eq i:nth-child(2) {
-  height: 8px;
-}
-
-.synth-eq i:nth-child(3) {
-  height: 5px;
-}
-
-.synth-pill-group.is-playing .synth-eq i {
   background: var(--accent);
   animation: eqBounce 0.72s ease-in-out infinite alternate;
 }
 
-.synth-pill-group.is-playing .synth-eq i:nth-child(2) {
+.synth-eq i:nth-child(2) {
+  height: 8px;
   animation-delay: 0.18s;
 }
 
-.synth-pill-group.is-playing .synth-eq i:nth-child(3) {
+.synth-eq i:nth-child(3) {
+  height: 5px;
   animation-delay: 0.34s;
 }
 
@@ -588,22 +597,43 @@ input {
   100% { height: 11px; }
 }
 
-.synth-popover-btn {
+.pill-chevron {
+  opacity: 0.7;
+  transition: transform 0.18s ease, opacity 0.15s ease;
+}
+
+.synth-pill-group.is-open .pill-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.synth-play-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 5px 8px 5px 6px;
-  border: none;
-  border-left: 1px solid var(--border);
-  background: transparent;
-  color: var(--text-muted);
+  gap: 7px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-btn-bg);
+  background: var(--accent-btn-bg);
+  color: var(--accent-btn-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.synth-popover-btn:hover {
-  color: var(--text);
-  background: var(--bg-hover);
+.synth-play-btn:hover {
+  background: var(--accent-btn-hover);
+  border-color: var(--accent-btn-hover);
+}
+
+.synth-play-btn.is-playing {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+  color: var(--accent);
 }
 
 .synth-popover {
@@ -2121,14 +2151,15 @@ input[type="range"]::-moz-range-thumb {
     gap: 4px;
   }
 
-  .synth-toggle-btn {
-    padding: 4px 6px 4px 7px;
+  .audio-pill-btn {
+    height: 26px;
+    padding: 0 7px;
     gap: 4px;
     font-size: 10.5px;
   }
 
-  .synth-popover-btn {
-    padding: 4px 5px;
+  .pill-chevron {
+    display: none;
   }
 
   .skin-toggle-btn {

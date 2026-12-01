@@ -789,14 +789,16 @@
   };
 
   const synthPillGroup = document.getElementById('synth-pill-group');
-  const synthToggleBtn = document.getElementById('synth-toggle-btn');
+  const audioPillBtn = document.getElementById('audio-pill-btn');
   const synthPillLabel = document.getElementById('synth-pill-label');
-  const synthPopoverBtn = document.getElementById('synth-popover-btn');
   const synthPopover = document.getElementById('synth-popover');
   const popoverState = document.getElementById('popover-state');
   const audioTabBtns = Array.from(document.querySelectorAll('[data-audio-tab]'));
   const panelSynth = document.getElementById('audio-panel-synth');
   const panelTrack = document.getElementById('audio-panel-track');
+  const synthPlayBtn = document.getElementById('synth-play-btn');
+  const synthPlayIcon = document.getElementById('synth-play-icon');
+  const synthPlayLabel = document.getElementById('synth-play-label');
   const trackSourceBtns = Array.from(document.querySelectorAll('[data-track-source]'));
   const trackEmbedHost = document.getElementById('track-embed-host');
   const presetBtns = Array.from(document.querySelectorAll('.preset-btn[data-preset]'));
@@ -805,10 +807,12 @@
   const volumeSlider = document.getElementById('volume-slider');
   const volumeValue = document.getElementById('volume-value');
   const communitySynthBtn = document.getElementById('community-synth-btn');
+  const communitySynthIcon = document.getElementById('community-synth-icon');
   const communitySynthLabel = document.getElementById('community-synth-label');
   const communityTrackBtn = document.getElementById('community-track-btn');
 
-  let activeAudioTab = 'synth';
+  // Default audio experience to the Track tab (Jaytech — Atlantic), lazy-loaded on open
+  let activeAudioTab = 'track';
   let activeTrackSource = 'spotify';
   let mountedTrackSource = null;
 
@@ -843,10 +847,26 @@
   function syncSynthUI() {
     const playing = synth.isPlaying;
     const preset = synth.getPreset();
+    const isNarrow = window.innerWidth <= 520;
 
-    if (synthPillGroup) synthPillGroup.classList.toggle('is-playing', playing);
-    if (synthToggleBtn) synthToggleBtn.setAttribute('aria-pressed', String(playing));
-    if (synthPillLabel) synthPillLabel.textContent = playing ? `${preset.bpm} BPM` : 'Synth';
+    if (synthPillGroup) {
+      synthPillGroup.classList.toggle('is-playing', playing);
+      synthPillGroup.classList.toggle('is-open', Boolean(synthPopover && !synthPopover.hidden));
+    }
+    if (synthPillLabel) {
+      synthPillLabel.textContent = playing
+        ? isNarrow
+          ? `${preset.bpm} BPM`
+          : `Synth · ${preset.bpm} BPM`
+        : 'Atlantic';
+    }
+
+    if (synthPlayBtn) {
+      synthPlayBtn.classList.toggle('is-playing', playing);
+      synthPlayBtn.setAttribute('aria-pressed', String(playing));
+    }
+    if (synthPlayIcon) synthPlayIcon.textContent = playing ? '■' : '▶';
+    if (synthPlayLabel) synthPlayLabel.textContent = playing ? 'Stop Synth' : 'Play Synth';
 
     if (popoverState) {
       if (activeAudioTab === 'track') {
@@ -862,15 +882,16 @@
       communitySynthBtn.classList.toggle('is-playing', playing);
       communitySynthBtn.setAttribute('aria-pressed', String(playing));
     }
+    if (communitySynthIcon) communitySynthIcon.textContent = playing ? '■' : '▶';
     if (communitySynthLabel) {
       communitySynthLabel.textContent = playing
-        ? `Stop melodic ambient synth (${preset.bpm} BPM)`
-        : 'Play melodic ambient synth';
+        ? `Stop live ambient synth (${preset.bpm} BPM)`
+        : 'Play live ambient synth';
     }
   }
 
   function setAudioTab(tab) {
-    const nextTab = tab === 'track' ? 'track' : 'synth';
+    const nextTab = tab === 'synth' ? 'synth' : 'track';
     activeAudioTab = nextTab;
 
     audioTabBtns.forEach((btn) => {
@@ -887,7 +908,9 @@
       if (synth.isPlaying) {
         synth.stop();
       }
-      mountTrackEmbed(activeTrackSource);
+      if (synthPopover && !synthPopover.hidden) {
+        mountTrackEmbed(activeTrackSource);
+      }
     } else {
       resizeScopeCanvas();
     }
@@ -903,7 +926,7 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
-    if (activeAudioTab === 'track') {
+    if (activeAudioTab === 'track' && synthPopover && !synthPopover.hidden) {
       mountTrackEmbed(sourceKey);
     }
     syncSynthUI();
@@ -914,7 +937,7 @@
       synth.stop();
     } else {
       clearTrackEmbed();
-      if (activeAudioTab === 'track') {
+      if (activeAudioTab !== 'synth') {
         setAudioTab('synth');
       }
       await synth.start();
@@ -923,22 +946,27 @@
   }
 
   function setPopoverOpen(open) {
-    if (!synthPopover || !synthPopoverBtn) return;
+    if (!synthPopover || !audioPillBtn) return;
     synthPopover.hidden = !open;
-    synthPopoverBtn.setAttribute('aria-expanded', String(open));
-    if (open && activeAudioTab === 'synth') {
-      resizeScopeCanvas();
+    audioPillBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (activeAudioTab === 'track') {
+        mountTrackEmbed(activeTrackSource);
+      } else {
+        resizeScopeCanvas();
+      }
     }
+    syncSynthUI();
   }
 
-  if (synthToggleBtn) synthToggleBtn.addEventListener('click', toggleSynth);
+  if (synthPlayBtn) synthPlayBtn.addEventListener('click', toggleSynth);
   if (communitySynthBtn) communitySynthBtn.addEventListener('click', toggleSynth);
 
   if (communityTrackBtn) {
     communityTrackBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      setPopoverOpen(true);
       setAudioTab('track');
+      setPopoverOpen(true);
     });
   }
 
@@ -954,10 +982,14 @@
     });
   });
 
-  if (synthPopoverBtn && synthPopover) {
-    synthPopoverBtn.addEventListener('click', (e) => {
+  if (audioPillBtn && synthPopover) {
+    audioPillBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      setPopoverOpen(synthPopover.hidden);
+      const willOpen = synthPopover.hidden;
+      if (willOpen && !synth.isPlaying) {
+        setAudioTab('track');
+      }
+      setPopoverOpen(willOpen);
     });
 
     document.addEventListener('click', (e) => {
@@ -978,6 +1010,8 @@
       }
     });
   }
+
+  window.addEventListener('resize', syncSynthUI);
 
   presetBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
