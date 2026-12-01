@@ -165,6 +165,38 @@
   }
 
   /* ------------------------------------------------------------------------
+     Timeline Expandable Project Rows (Per-Employer Expand / Collapse All)
+     ------------------------------------------------------------------------ */
+  const expandGroupBtns = Array.from(document.querySelectorAll('.tl-expand-btn[data-expand-group]'));
+  expandGroupBtns.forEach((btn) => {
+    const groupName = btn.getAttribute('data-expand-group');
+    const container = document.querySelector(`.tl-projects[data-project-group="${groupName}"]`);
+    if (!container) return;
+    const items = Array.from(container.querySelectorAll('details.tl-project'));
+    if (!items.length) return;
+
+    function syncButtonState() {
+      const allOpen = items.every((d) => d.open);
+      btn.textContent = allOpen ? 'Collapse all' : 'Expand all';
+      btn.setAttribute('aria-expanded', String(allOpen));
+    }
+
+    btn.addEventListener('click', () => {
+      const shouldOpen = !items.every((d) => d.open);
+      items.forEach((d) => {
+        d.open = shouldOpen;
+      });
+      syncButtonState();
+    });
+
+    items.forEach((d) => {
+      d.addEventListener('toggle', syncButtonState);
+    });
+
+    syncButtonState();
+  });
+
+  /* ------------------------------------------------------------------------
      Web Audio API Lush Melodic Ambient Synthesizer (Self-Contained)
      Inspired by Jaytech — "Atlantic (Ambient Revisit)" (Anjunachill)
      Warm stereo algorithmic reverb wash + stereo ping-pong delay
@@ -811,14 +843,14 @@
   const communitySynthLabel = document.getElementById('community-synth-label');
   const communityTrackBtn = document.getElementById('community-track-btn');
 
-  // Default audio experience to the Track tab (Jaytech — Atlantic), lazy-loaded on open
+  // Default audio experience to the Track tab (YouTube default, Spotify secondary), lazy-loaded on open
   let activeAudioTab = 'track';
-  let activeTrackSource = 'spotify';
+  let activeTrackSource = 'youtube';
   let mountedTrackSource = null;
 
   function mountTrackEmbed(sourceKey) {
     if (!trackEmbedHost) return;
-    const cfg = TRACK_EMBEDS[sourceKey] || TRACK_EMBEDS.spotify;
+    const cfg = TRACK_EMBEDS[sourceKey] || TRACK_EMBEDS.youtube;
     if (mountedTrackSource === sourceKey && trackEmbedHost.querySelector('iframe')) return;
 
     trackEmbedHost.textContent = '';

@@ -93,7 +93,7 @@
           <div id="synth-popover" class="synth-popover" role="dialog" aria-label="Melodic ambient audio controls" hidden>
             <div class="popover-head">
               <span class="popover-title">❯ melodic-audio</span>
-              <span id="popover-state" class="popover-state is-live">TRACK · SPOTIFY</span>
+              <span id="popover-state" class="popover-state is-live">TRACK · YOUTUBE</span>
             </div>
 
             <div class="popover-tabs" role="tablist" aria-label="Audio source">
@@ -110,15 +110,15 @@
               </div>
 
               <div class="source-switch" role="group" aria-label="Embed player source">
-                <button type="button" class="source-btn is-active" data-track-source="spotify" aria-pressed="true">Spotify</button>
-                <button type="button" class="source-btn" data-track-source="youtube" aria-pressed="false">YouTube</button>
+                <button type="button" class="source-btn is-active" data-track-source="youtube" aria-pressed="true">YouTube</button>
+                <button type="button" class="source-btn" data-track-source="spotify" aria-pressed="false">Spotify</button>
               </div>
 
               <div id="track-embed-host" class="track-embed-host" aria-live="polite"></div>
 
               <div class="track-links">
-                <a href="https://open.spotify.com/album/1QDMp2kI6ZkqXhL0T4uwuw" target="_blank" rel="noopener noreferrer" class="text-link">Spotify ↗</a>
-                <a href="https://www.youtube.com/watch?v=m5zA8WIEj20" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">YouTube ↗</a>
+                <a href="https://www.youtube.com/watch?v=m5zA8WIEj20" target="_blank" rel="noopener noreferrer" class="text-link">YouTube ↗</a>
+                <a href="https://open.spotify.com/album/1QDMp2kI6ZkqXhL0T4uwuw" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">Spotify ↗</a>
               </div>
             </div>
 
@@ -273,12 +273,267 @@
             <div class="tl-progression" aria-label="Microsoft role progression">
               Senior CSA (2021–2023) → Senior Tech Specialist, Data &amp; AI (2023–2025) → Solution Engineer, Data Platform (2025–2026) → <strong>Principal Solution Engineer, Cloud &amp; AI (Feb 2026–Present)</strong>
             </div>
-            <ul class="tl-bullets">
-              <li><strong>2021–2023 · Regulated Data Foundations &amp; Early Applied AI:</strong> Designed private-endpoint data lake landing zones powering real-time public transit operations, hub-and-spoke networking and Databricks architectures for a major regional utility (evolving over 4 years into production enterprise knowledge agents), and early form-extraction AI prototypes across state agencies.</li>
-              <li><strong>2023–2025 · Production RAG, Legacy Code &amp; Statewide Adoption:</strong> Selected into a 3-person national SLED Data &amp; AI team leading 14 AI architecture design wins across 18 states. Guided public-facing RAG portals, LLM comprehension mapping a 40-year-old COBOL estate, multimodal engineering-diagram extraction feeding municipal GIS (evolved toward federated Azure Government High), judicial procurement review (~30% faster), contract review (~60% time savings), disaster-recovery fraud analytics, and a statewide GPT-4o assistant scaling to ~65,000 public employees.</li>
-              <li><strong>2025–Present · Multi-Agent Systems, Evals &amp; Sovereign Governance:</strong> Promoted to Principal (Feb 2026). Advised on tenant-isolated multi-agent risk architecture and model-validation strategy, backed by an open-source reference pipeline with offline/online accuracy &amp; groundedness eval gates and human-in-the-loop review; enterprise agentic retrieval reference architectures on <strong>Microsoft IQ</strong> (Foundry IQ · Fabric IQ · Work IQ) over MCP; real-time multilingual emergency speech-to-speech translation prototypes; privacy-aware PII cleansing (Microsoft Presidio) &amp; AI Factory workshops; governed Fabric/OneLake/Purview medallion lakehouses; and modernization architecture and compliance planning across an 8,000+ database estate under IRS Pub 1075, CJIS, and HIPAA controls.</li>
-              <li><strong>Field-to-Product Engineering &amp; National Scale:</strong> Escalated speech/language production bottlenecks in a citywide public chatbot directly to product engineering; serve on the Microsoft Foundry Product Feedback loop and public-sector Gov-Cloud parity channel (Arc, Databricks, Fabric); authored national playbooks (commercial/Gov API gateway token metering &amp; governance, Gov-Cloud analytics &amp; Unity Catalog frameworks, Synapse-to-Databricks migration, coding-agent SQL validation gates); delivered 200+ enablement sessions and 40+ hands-on workshops/hackathons in one year.</li>
-            </ul>
+            <p class="tl-intro">
+              Technical lead across 100+ public-sector &amp; enterprise engagements spanning 18 states — guiding
+              engineering teams from regulated data platforms to multi-agent AI, evaluation gates, and Gov-Cloud readiness.
+            </p>
+
+            <div class="tl-projects-head">
+              <span class="tl-projects-count">10 selected engagements · click to expand</span>
+              <button type="button" class="tl-expand-btn" data-expand-group="microsoft" aria-expanded="false">Expand all</button>
+            </div>
+
+            <div class="tl-projects" data-project-group="microsoft">
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Multi-Agent Construction Risk Intelligence &amp; Validation Architecture</span>
+                    <span class="tl-project-sub">Municipal capital-construction agency · Tenant-isolated multi-agent strategy &amp; dual-gate eval pipeline</span>
+                  </span>
+                  <span class="tl-project-date">2025–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Guided executive, infrastructure, Python, and BI stakeholders from data-strategy discovery through Fabric, Databricks, and Purview governance toward an agentic Risk Intelligence architecture.</li>
+                    <li>Advised on a tenant-isolated multi-agent design (AKS, Microsoft Foundry, Key Vault, WAF) emphasizing evidence, causality/explainability, severity scoring, and human-in-the-loop review rather than black-box prediction.</li>
+                    <li>Built an open-source Conductor OSS reference pipeline (Python/FastAPI, Next.js/TypeScript) with dual evaluation gates (offline groundedness/field-accuracy evaluators plus an online 95% accuracy gate) to validate orchestration ahead of customer rollout.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Microsoft Foundry</span>
+                    <span class="tl-tag">AKS</span>
+                    <span class="tl-tag">Conductor OSS</span>
+                    <span class="tl-tag">Fabric &amp; Databricks</span>
+                    <span class="tl-tag">Purview</span>
+                    <span class="tl-tag">Eval Gates</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Emergency Operations Assistant &amp; Multilingual 911 Speech AI</span>
+                    <span class="tl-project-sub">Major metropolitan fire &amp; EMS agency · Real-time speech translation prototype &amp; operational AI</span>
+                  </span>
+                  <span class="tl-project-date">2024–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Partnered with application leadership to define an internal AI assistant delivering context-aware responses over operational EMS performance and borough-level response metrics.</li>
+                    <li>Led an end-to-end multilingual 911/EMS speech-to-speech translation and transcription proof of concept (real-time audio capture, language detection, transcription, and Spanish-language translation).</li>
+                    <li>Engaged commissioner-level and IT leadership to connect the working prototype to broader dispatch modernization workflows.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure OpenAI</span>
+                    <span class="tl-tag">Azure AI Speech</span>
+                    <span class="tl-tag">Real-Time Translation</span>
+                    <span class="tl-tag">Operational Analytics</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Multimodal Engineering-Diagram Extraction &amp; Geospatial Pipeline</span>
+                    <span class="tl-project-sub">Municipal buildings &amp; infrastructure agency · Vision extraction → GIS maps → Azure Gov High</span>
+                  </span>
+                  <span class="tl-project-date">2024–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Built a hands-on multimodal document-processing prototype extracting text and complex engineering diagrams using vision LLMs and Document Intelligence.</li>
+                    <li>Engineered structured JSON outputs summarizing subsurface bore and soil records for direct downstream geocoding and geospatial mapping in ESRI.</li>
+                    <li>Helped evolve the point prototype into a federated, citywide architecture aligned with Azure Government High requirements.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Vision LLMs</span>
+                    <span class="tl-tag">Document Intelligence</span>
+                    <span class="tl-tag">Azure Functions</span>
+                    <span class="tl-tag">ESRI GIS</span>
+                    <span class="tl-tag">Azure Gov High</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">4-Year Utility Arc: Cloud Networking → Production Enterprise Knowledge Agents</span>
+                    <span class="tl-project-sub">Major regional power utility · Multi-year advisor from Databricks foundations to production agents</span>
+                  </span>
+                  <span class="tl-project-date">2022–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Sustained a 4-year trusted-advisor relationship across three Microsoft roles, starting with hub-and-spoke Azure networking and Azure Databricks data architecture.</li>
+                    <li>Guided intelligent document-processing pilots and enterprise search design to bridge structured and unstructured content estates.</li>
+                    <li>Led architecture workshops connecting enterprise knowledge sources, retrieval, and models into a production knowledge assistant and contextual-search agent.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure Databricks</span>
+                    <span class="tl-tag">Document Intelligence</span>
+                    <span class="tl-tag">Azure AI Search</span>
+                    <span class="tl-tag">Microsoft Foundry</span>
+                    <span class="tl-tag">Agents</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Enterprise Agentic Retrieval &amp; AI Factory Enablement (Microsoft IQ &amp; Presidio)</span>
+                    <span class="tl-project-sub">Regional power utility, municipal service desk &amp; national field motion · Context over MCP &amp; privacy-aware data</span>
+                  </span>
+                  <span class="tl-project-date">2025–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Built enterprise agentic retrieval reference architectures on Microsoft IQ (Foundry IQ · Fabric IQ · Work IQ) over MCP, consolidating fragmented RAG pipelines into permission-aware knowledge bases linked to operational ontologies.</li>
+                    <li>Led multi-session AI Factory and agent-architecture workshops covering technical prerequisites, Copilot Studio, Microsoft Foundry multimodal patterns, and privacy-aware PII cleansing with Microsoft Presidio.</li>
+                    <li>Advised an enterprise ISV engineering team evolving document Q&amp;A into agentic workflows for public human-services administration.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Microsoft IQ</span>
+                    <span class="tl-tag">MCP</span>
+                    <span class="tl-tag">Microsoft Foundry</span>
+                    <span class="tl-tag">Microsoft Presidio</span>
+                    <span class="tl-tag">Copilot Studio</span>
+                    <span class="tl-tag">Fabric</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Judicial Procurement (~30% Faster), Contract Review (~60% Faster) &amp; Statewide AI (~65K Users)</span>
+                    <span class="tl-project-sub">State courts, transportation authority &amp; state central IT · Responsible AI &amp; production RAG at scale</span>
+                  </span>
+                  <span class="tl-project-date">2024–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Delivered onsite AI education and architecture workshops for a state court system, winning Azure AI Search over AWS OpenSearch and supporting a production procurement-review solution (~30% faster reviews on provisioned capacity) — earning a Living Our Culture "Make it Happen" award.</li>
+                    <li>Delivered an AI-assisted contract-review workflow for a state transportation authority achieving roughly 60% time savings for the CIO organization, expanding the engagement into Microsoft Fabric.</li>
+                    <li>Advised a state central IT office on scaling a statewide GPT-4o enterprise AI assistant and responsible-AI enablement program reaching ~65,000 public employees, alongside RBAC-governed regulatory RAG for a state gaming commission.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure OpenAI</span>
+                    <span class="tl-tag">Azure AI Search</span>
+                    <span class="tl-tag">RAG</span>
+                    <span class="tl-tag">Responsible AI</span>
+                    <span class="tl-tag">Microsoft Fabric</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Public-Facing Contracting RAG Portal &amp; 40-Year COBOL Code Comprehension</span>
+                    <span class="tl-project-sub">Bi-state transportation authority · Citizen RAG assistant &amp; legacy modernization win</span>
+                  </span>
+                  <span class="tl-project-date">2023–2024</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Led technical direction for a public-facing generative AI assistant using RAG to help small and minority/women-owned businesses navigate public contracting requirements.</li>
+                    <li>Delivered an LLM code-comprehension solution giving developers a readable map of routines and call paths across a 40-year-old COBOL estate — winning a head-to-head technical evaluation against Google Cloud.</li>
+                    <li>Supported Azure application modernization for a traveler-facing transit dispatch platform.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure OpenAI</span>
+                    <span class="tl-tag">Azure AI Search</span>
+                    <span class="tl-tag">RAG</span>
+                    <span class="tl-tag">Legacy Code Analysis</span>
+                    <span class="tl-tag">Azure App Services</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Disaster-Recovery Fraud Analytics &amp; Predictive Infrastructure Estimation</span>
+                    <span class="tl-project-sub">State auditor &amp; state transportation agency · Multimodal receipt correlation &amp; predictive AI</span>
+                  </span>
+                  <span class="tl-project-date">2024–2025</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Designed an Azure Databricks and Document Intelligence proof of concept for a state auditor to flag potential fraud in disaster-recovery funding by extracting receipt data and correlating it with reported project progress, transitioning the design to a delivery partner.</li>
+                    <li>Guided a partner-supported Azure OpenAI and Databricks architecture for AI-based project estimation and pavement management for a state transportation agency, winning against Google Cloud.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure Databricks</span>
+                    <span class="tl-tag">Document Intelligence</span>
+                    <span class="tl-tag">Azure OpenAI</span>
+                    <span class="tl-tag">Predictive Analytics</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Governed Medallion Lakehouses, Database Modernization &amp; Compliance Readiness</span>
+                    <span class="tl-project-sub">Municipal transit, economic development, corrections &amp; state IT · Fabric, Databricks &amp; 8,000+ DBs</span>
+                  </span>
+                  <span class="tl-project-date">2021–2026</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Architected a Microsoft Fabric, OneLake, and Purview medallion lakehouse for a municipal economic development organization (displacing GCP and becoming a nationally published customer story), plus a state corrections Synapse-to-Databricks migration and ML rebuild turned into a national SLED playbook.</li>
+                    <li>Led modernization architecture and compliance readiness across an 8,000+ SQL Server estate (Azure Arc) accounting for IRS Pub 1075, CJIS, and HIPAA controls, alongside a multi-agency Oracle-on-Azure cloud readiness workstream.</li>
+                    <li>Designed private-endpoint ADLS data lake landing zones powering real-time public bus tracking (2021–2024) and led early motor-vehicle agency form-extraction pilots using Form Recognizer (2022).</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Microsoft Fabric</span>
+                    <span class="tl-tag">OneLake</span>
+                    <span class="tl-tag">Purview</span>
+                    <span class="tl-tag">Azure Databricks</span>
+                    <span class="tl-tag">Azure Arc</span>
+                    <span class="tl-tag">Private Endpoints</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Field-to-Product Engineering Loops &amp; National Playbooks</span>
+                    <span class="tl-project-sub">Citywide public chatbot escalation, Foundry feedback, Gov-Cloud parity &amp; 200+ enablement sessions</span>
+                  </span>
+                  <span class="tl-project-date">2023–Present</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Diagnosed and escalated production speech/language latency bottlenecks in a citywide public chatbot directly to Microsoft Speech and Language product engineering, driving fixes for millions of residents.</li>
+                    <li>Serve on the Microsoft Foundry Product Feedback loop and act as public-sector field channel to product engineering on Government Cloud parity (Azure Arc, Databricks, Fabric GCC/Gov).</li>
+                    <li>Authored reusable national field IP — commercial/Gov API gateway token metering &amp; governance, Gov-Cloud Unity Catalog &amp; analytics frameworks, GitHub Copilot time-to-value blueprint, and AI-generated SQL validation gates — while delivering 200+ enablement sessions and 40+ hands-on workshops/hackathons in one year.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Product Feedback</span>
+                    <span class="tl-tag">Gov-Cloud Parity</span>
+                    <span class="tl-tag">API Management</span>
+                    <span class="tl-tag">GitHub Copilot</span>
+                    <span class="tl-tag">Enablement</span>
+                  </div>
+                </div>
+              </details>
+            </div>
           </div>
         </li>
 
@@ -301,11 +556,163 @@
               <span class="tl-stage">Cloud Data, Spark &amp; Applied ML</span>
             </div>
             <div class="tl-role">Data &amp; AI Engineer</div>
-            <ul class="tl-bullets">
-              <li><strong>F-16 Aircraft Predictive Maintenance:</strong> Extracted, transformed, and modeled large F-16 aircraft parts, maintenance, and logistics datasets in Azure Databricks and SQL Server alongside a data scientist for a federal defense aviation program — building operational Power BI dashboards tracking fleet locations, readiness status, and maintenance cycles to maximize aircraft uptime.</li>
-              <li><strong>Applied Computer Vision &amp; Audio NLP:</strong> Built a Custom Vision defect-classification model achieving 92%+ precision/recall on underground utility infrastructure (concrete, steel, and brick) for a major metro energy utility, and an automated audio transcription &amp; sentiment/speaker-ID NLP pipeline for a national brokerage firm.</li>
-              <li><strong>Cloud Lakehouse, IoT &amp; Enterprise BI:</strong> Orchestrated Azure Data Factory and Azure Databricks (PySpark) ETL/ELT pipelines for a statewide healthcare analytics platform and Azure Digital Twins + Stream Analytics telemetry for connected commercial beverage equipment; architected global Power BI governance and executive reporting for a Fortune 100 retailer (training 300+ practitioners across 10+ US &amp; Europe workshops), a global pharmaceutical laboratory, and a multinational reinsurance brokerage; led an Oracle-to-SQL Server migration with bidirectional replication for a global wealth-advisory firm.</li>
-            </ul>
+            <p class="tl-intro">
+              Hands-on data engineering, computer vision, audio NLP, IoT telemetry, and enterprise BI delivery across
+              defense aviation, utilities, healthcare, retail, and global advisory clients.
+            </p>
+
+            <div class="tl-projects-head">
+              <span class="tl-projects-count">6 selected projects · click to expand</span>
+              <button type="button" class="tl-expand-btn" data-expand-group="insight" aria-expanded="false">Expand all</button>
+            </div>
+
+            <div class="tl-projects" data-project-group="insight">
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">F-16 Aircraft Predictive Maintenance &amp; Fleet Readiness</span>
+                    <span class="tl-project-sub">Federal defense aviation program · Databricks/SQL pipelines &amp; fleet uptime dashboards</span>
+                  </span>
+                  <span class="tl-project-date">May–Jul 2019</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Extracted, loaded, and transformed large, complex F-16 aircraft parts, maintenance, and logistics datasets using Azure Databricks and Microsoft SQL Server.</li>
+                    <li>Partnered with a data scientist to analyze, mine, and model operational maintenance data to optimize aviation logistics and maintenance processes.</li>
+                    <li>Designed Power BI operational dashboards tracking aircraft locations, readiness status, parts inventory, and maintenance statistics to maximize fleet uptime.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure Databricks</span>
+                    <span class="tl-tag">SQL Server</span>
+                    <span class="tl-tag">Power BI</span>
+                    <span class="tl-tag">Predictive Maintenance</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Underground Infrastructure Defect Computer Vision (92%+ Precision/Recall)</span>
+                    <span class="tl-project-sub">Major metropolitan energy utility · Structural concrete, steel &amp; brick classification</span>
+                  </span>
+                  <span class="tl-project-date">Sep–Nov 2020</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Collaborated directly with structural engineers to codify inspection and defect guidelines across concrete, steel, and brick underground structures.</li>
+                    <li>Curated, sorted, and labeled domain imagery and trained a CustomVision.AI image-classification model with split testing for validation.</li>
+                    <li>Achieved 92%+ precision and recall identifying structural deficiencies across field inspection images.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">CustomVision.AI</span>
+                    <span class="tl-tag">Computer Vision</span>
+                    <span class="tl-tag">Image Labeling</span>
+                    <span class="tl-tag">Model Evaluation</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Automated Call-Center Audio Transcription &amp; NLP Analytics</span>
+                    <span class="tl-project-sub">National brokerage firm · Speech-to-text, sentiment, speaker ID &amp; Python WER evaluation</span>
+                  </span>
+                  <span class="tl-project-date">Mar–Jun 2018</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Designed an automated event-driven pipeline ingesting audio dropped into Azure Blob Storage and formatting files for speech recognition.</li>
+                    <li>Integrated Microsoft Video Indexer and CRIS.AI for automated transcription, keyword extraction, topic inference, sentiment/emotion detection, language ID, and speaker identification.</li>
+                    <li>Modeled analytical outputs in Azure SQL Server and wrote Python scripts to compute Word Error Rate (WER) for transcription accuracy evaluation.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Cognitive Services</span>
+                    <span class="tl-tag">Video Indexer</span>
+                    <span class="tl-tag">Python (WER)</span>
+                    <span class="tl-tag">Azure Functions</span>
+                    <span class="tl-tag">Azure SQL</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Statewide Patient-Centered Healthcare Data Platform</span>
+                    <span class="tl-project-sub">State healthcare analytics system · Azure Data Factory &amp; PySpark lakehouse pipelines</span>
+                  </span>
+                  <span class="tl-project-date">Nov 2019–Apr 2020</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Contributed to a patient-centered analytics and information management platform connecting patients, consumers, providers, and payers.</li>
+                    <li>Built and parameterized complex ETL/ELT pipelines in Azure Data Factory and Azure Databricks across source systems, data lake, and downstream marts.</li>
+                    <li>Designed health insurance and clinical data models and tuned large-scale SQL and PySpark queries in Databricks notebooks.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure Data Factory</span>
+                    <span class="tl-tag">Azure Databricks</span>
+                    <span class="tl-tag">PySpark</span>
+                    <span class="tl-tag">Clinical Data Modeling</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Connected IoT Beverage Telemetry &amp; Zero-Downtime Oracle-to-SQL Migration</span>
+                    <span class="tl-project-sub">Global food/beverage manufacturer &amp; global wealth-advisory firm · Digital Twins &amp; Qlik Attunity</span>
+                  </span>
+                  <span class="tl-project-date">2018–2020</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Designed an Azure Digital Twins, Functions, Stream Analytics, and SQL Server telemetry architecture supporting hundreds of IoT-connected commercial brewers with Power BI maintenance and usage dashboards.</li>
+                    <li>Migrated multi-tier advisory applications from Oracle to SQL Server, converting PL/SQL stored procedures, functions, views, and DDL to T-SQL with deployable database projects.</li>
+                    <li>Implemented bidirectional Oracle–SQL replication with Qlik Attunity and built a collision-simulation harness to de-risk zero-downtime cutover.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Azure Digital Twins</span>
+                    <span class="tl-tag">Stream Analytics</span>
+                    <span class="tl-tag">Oracle → SQL Server</span>
+                    <span class="tl-tag">Qlik Attunity</span>
+                    <span class="tl-tag">T-SQL</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Global Enterprise BI Governance &amp; Executive Enablement (300+ Practitioners)</span>
+                    <span class="tl-project-sub">Fortune 100 retailer, global pharma lab &amp; multinational reinsurer · Multi-unit Power BI at scale</span>
+                  </span>
+                  <span class="tl-project-date">2018–2021</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Strategized global Power BI rollout and built mission-critical daily executive retail dashboards for a Fortune 100 retailer, leading 10+ full-day workshops across the U.S. and Europe to train 300+ practitioners.</li>
+                    <li>Architected a unified Power BI reporting and governance platform scaling to thousands of global users across post-M&amp;A SAP, SQL Server, and Salesforce sources for a pharmaceutical laboratory provider.</li>
+                    <li>Delivered ceding-risk and reinsurance exposure Power BI dashboards over Oracle data sources for a multinational insurance brokerage.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Power BI</span>
+                    <span class="tl-tag">Enterprise Governance</span>
+                    <span class="tl-tag">SAP / Oracle / Salesforce</span>
+                    <span class="tl-tag">Enablement</span>
+                  </div>
+                </div>
+              </details>
+            </div>
           </div>
         </li>
 
@@ -332,10 +739,116 @@
               <span class="tl-stage">Data Warehousing &amp; DevOps</span>
             </div>
             <div class="tl-role">Analytics Consultant</div>
-            <ul class="tl-bullets">
-              <li><strong>Enterprise Data Warehousing &amp; BI:</strong> Built SQL Server ETL frameworks, dimensional models, and SSIS/SSAS/SSRS analytics cubes conforming data across 7 merged medical malpractice insurers; co-architected a real-time IoT analytics pipeline for a global building-systems provider.</li>
-              <li><strong>DevOps &amp; Data Governance:</strong> Designed automated CI/CD pipelines cutting release times from 120 hours to &lt;24 hours with HIPAA-compliant synthetic test-data automation for a regional health insurer; managed Azure-hosted SQL and application infrastructure across 300+ automated deployments for a global P&amp;C insurer &amp; reinsurer.</li>
-            </ul>
+            <p class="tl-intro">
+              Enterprise SQL data warehousing, BI cubes, CI/CD release automation, and real-time IoT solution
+              architecture across healthcare, insurance, and building-systems organizations.
+            </p>
+
+            <div class="tl-projects-head">
+              <span class="tl-projects-count">4 selected projects · click to expand</span>
+              <button type="button" class="tl-expand-btn" data-expand-group="avanade" aria-expanded="false">Expand all</button>
+            </div>
+
+            <div class="tl-projects" data-project-group="avanade">
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Automated CI/CD Delivery (120h → &lt;24h) &amp; HIPAA Test-Data Governance</span>
+                    <span class="tl-project-sub">Regional health insurer · End-to-end DevOps automation &amp; synthetic test data</span>
+                  </span>
+                  <span class="tl-project-date">Jul 2017–Feb 2018</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Architected an automated build and deployment pipeline reducing application delivery cycle time from 120 hours to under 24 hours, paired with live Power BI delivery-tracking dashboards inside Microsoft Teams.</li>
+                    <li>Designed an automated synthetic test-data generation approach and enterprise test-data management recommendation aligned with HIPAA compliance.</li>
+                    <li>Established TDD/BDD practices, automated Selenium/SonarQube quality checks, and authored the TFS-to-VSTS enterprise migration blueprint.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">VSTS / TFS</span>
+                    <span class="tl-tag">CI/CD</span>
+                    <span class="tl-tag">HIPAA Test Data</span>
+                    <span class="tl-tag">Power BI</span>
+                    <span class="tl-tag">TDD / BDD</span>
+                    <span class="tl-tag">SonarQube</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Real-Time IoT Analytics Pre-Sales Solution Architecture</span>
+                    <span class="tl-project-sub">Global building-management platform · Executive technical pitch &amp; contract win</span>
+                  </span>
+                  <span class="tl-project-date">Jul–Sep 2017</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Partnered with account teams and solution architects to design a real-time IoT telemetry and analytics pipeline for commercial building systems.</li>
+                    <li>Scoped resource allocation, effort estimates, and delivery timelines alongside business development leaders and the client CTO.</li>
+                    <li>Presented the target architecture directly to client executives, winning the implementation contract.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Real-Time IoT</span>
+                    <span class="tl-tag">Solution Architecture</span>
+                    <span class="tl-tag">Executive Pitch</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">Global Cloud Deployment &amp; Release Automation (300+ Releases)</span>
+                    <span class="tl-project-sub">Global P&amp;C insurer &amp; reinsurer · Azure SQL environments &amp; Octopus Deploy</span>
+                  </span>
+                  <span class="tl-project-date">Jan 2016–Jul 2017</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Provisioned and managed global development and test environments for distributed application teams hosting policy, billing, and claims systems in Microsoft Azure.</li>
+                    <li>Implemented Octopus Deploy release automation and PowerShell scripts to eliminate manual steps, completing 300+ successful builds and deployments.</li>
+                    <li>Configured application-to-database processing pipelines and served as technical escalation point for cross-team error triage and Azure SQL administration.</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">Microsoft Azure</span>
+                    <span class="tl-tag">SQL Server</span>
+                    <span class="tl-tag">Octopus Deploy</span>
+                    <span class="tl-tag">PowerShell</span>
+                    <span class="tl-tag">.NET</span>
+                  </div>
+                </div>
+              </details>
+
+              <details class="tl-project">
+                <summary class="tl-project-summary">
+                  <span class="tl-project-chevron" aria-hidden="true">▸</span>
+                  <span class="tl-project-title-group">
+                    <span class="tl-project-title">7-Company Post-Merger Enterprise Data Warehouse &amp; BI Cube</span>
+                    <span class="tl-project-sub">Medical malpractice &amp; P&amp;C insurers · SQL Server EDW, SSIS/SSAS/SSRS &amp; integration blueprints</span>
+                  </span>
+                  <span class="tl-project-date">Sep 2014–Jan 2016</span>
+                </summary>
+                <div class="tl-project-body">
+                  <ul class="tl-project-bullets">
+                    <li>Led business analysis and data-mapping exercises conforming master data across 7 merged medical malpractice insurers into a unified SQL Server enterprise data warehouse.</li>
+                    <li>Configured a custom ETL framework (SSIS, BIML), built OLAP analytics cubes (SSAS), and delivered actuarial, underwriting, claims, and accounting-close reporting (SSRS).</li>
+                    <li>Previously cataloged legacy UIs and end-to-end system integrations (third-party vendors, agencies, and downstream feeds) and customized global Duck Creek insurance UI templates (CSS/XSL/XML/HTML).</li>
+                  </ul>
+                  <div class="tl-project-tags">
+                    <span class="tl-tag">SQL Server</span>
+                    <span class="tl-tag">SSIS / SSAS / SSRS</span>
+                    <span class="tl-tag">BIML</span>
+                    <span class="tl-tag">Master Data Management</span>
+                    <span class="tl-tag">ETL</span>
+                  </div>
+                </div>
+              </details>
+            </div>
           </div>
         </li>
 

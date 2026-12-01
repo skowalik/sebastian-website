@@ -1308,6 +1308,193 @@ input[type="range"]::-moz-range-thumb {
   line-height: 1.62;
 }
 
+.tl-intro {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tl-projects-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.tl-projects-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tl-expand-btn {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.tl-expand-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-strong);
+}
+
+.tl-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tl-project {
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  background: transparent;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.tl-project:hover {
+  border-color: var(--border);
+  background: var(--bg-subtle);
+}
+
+.tl-project[open] {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.tl-project-summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 2px 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tl-project-summary::-webkit-details-marker {
+  display: none;
+}
+
+.tl-project-summary::marker {
+  display: none;
+  content: "";
+}
+
+.tl-project-chevron {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 20px;
+  font-size: 0;
+  color: transparent;
+}
+
+.tl-project-chevron::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.7px solid var(--accent);
+  border-bottom: 1.7px solid var(--accent);
+  transform: translateX(-1px) rotate(-45deg);
+  transition: transform 0.16s ease;
+}
+
+.tl-project[open] > .tl-project-summary .tl-project-chevron::before {
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.tl-project-title-group {
+  min-width: 0;
+}
+
+.tl-project-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.tl-project-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.tl-project-date {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  padding-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-project[open] .tl-project-date {
+  color: var(--accent);
+}
+
+.tl-project-body {
+  margin: 0 12px 12px 19px;
+  padding: 6px 0 2px 14px;
+  border-left: 2px solid var(--border-strong);
+}
+
+.tl-project-bullets {
+  margin: 0;
+  padding-left: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.8px;
+  line-height: 1.58;
+  color: var(--text-secondary);
+}
+
+.tl-project-bullets li::marker {
+  color: var(--accent);
+}
+
+.tl-project-bullets strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.tl-project-tags {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tl-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
 /* ==========================================================================
    Projects (Clean Minimal 2-Column Editorial Grid)
    ========================================================================== */
@@ -2181,6 +2368,23 @@ input[type="range"]::-moz-range-thumb {
 
   .construction-card {
     padding: 15px 16px;
+  }
+
+  .tl-project-summary {
+    grid-template-columns: 14px minmax(0, 1fr);
+    gap: 2px 8px;
+    padding: 9px 10px;
+  }
+
+  .tl-project-date {
+    grid-column: 2;
+    padding-top: 3px;
+    font-size: 10.5px;
+  }
+
+  .tl-project-body {
+    margin: 0 10px 10px 14px;
+    padding: 5px 0 2px 11px;
   }
 }
 
