@@ -1,0 +1,16 @@
+{
+  "status": "under_construction",
+  "updated": null,
+  "schema": {
+    "id": "string — unique slug",
+    "name": "string — city or place name",
+    "country": "string — country name",
+    "region": "string — e.g. Europe, North America, Asia",
+    "lat": "number — latitude (-90 to 90)",
+    "lng": "number — longitude (-180 to 180)",
+    "year": "string — visit year or range",
+    "note": "string — short reflection on what made it memorable",
+    "favorite": "boolean — highlight pin"
+  },
+  "places": []
+}

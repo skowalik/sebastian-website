@@ -1,35 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-skin="claude">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sebastian Kowalik — Principal Solution Engineer, Cloud & AI at Microsoft (SLED), Global AI NYC chapter lead, and applied AI builder working across Azure Government, Microsoft Fabric, Microsoft Foundry, MCP, Claude Code, Hermes Agent, and OpenClaw.">
+  <meta name="description" content="Sebastian Kowalik — Principal Solution Engineer, Cloud & AI at Microsoft (SLED), Global AI NYC chapter founder, and applied AI builder working across regulated cloud, Microsoft Fabric, Foundry, MCP, Claude Code, Hermes Agent, and OpenClaw.">
   <meta name="author" content="Sebastian Kowalik">
-  <meta name="theme-color" content="#091112">
+  <meta name="theme-color" content="#141413">
 
-  <title>Sebastian Kowalik // Agentic AI &amp; Data Platform Console</title>
+  <title>Sebastian Kowalik</title>
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebastiankowalik.com/">
-  <meta property="og:title" content="Sebastian Kowalik // Agentic AI &amp; Data Platform Console">
-  <meta property="og:description" content="Principal Solution Engineer, Cloud & AI at Microsoft (SLED). Guiding public-sector engineering teams from discovery and evaluation frameworks through regulated cloud deployment and production multi-agent AI.">
+  <meta property="og:title" content="Sebastian Kowalik — Principal Solution Engineer, Cloud & AI">
+  <meta property="og:description" content="12+ years progressing from data foundations to regulated public-sector agentic AI across 100+ engagements. Founder of Global AI NYC.">
   <meta property="og:image" content="https://sebastiankowalik.com/assets/headshot.jpg">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23091112' stroke='%232dd4bf' stroke-width='1.5'/%3E%3Cpath d='M16 5L25 16L16 27L7 16Z' fill='none' stroke='%232dd4bf' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%232dd4bf'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141413'/%3E%3Cg stroke='%23d97757' stroke-width='2.2' stroke-linecap='round'%3E%3Cline x1='16' y1='6' x2='16' y2='26'/%3E%3Cline x1='6' y1='16' x2='26' y2='16'/%3E%3Cline x1='8.9' y1='8.9' x2='23.1' y2='23.1'/%3E%3Cline x1='23.1' y1='8.9' x2='8.9' y2='23.1'/%3E%3C/g%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('sk-console-theme');
-        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        var savedTheme = localStorage.getItem('sk-theme');
+        var savedSkin = localStorage.getItem('sk-skin');
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        var skin = savedSkin === 'hermes' || savedSkin === 'claude' ? savedSkin : 'claude';
         document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-skin', skin);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
+        document.documentElement.setAttribute('data-skin', 'claude');
       }
     })();
   </script>
@@ -37,1159 +40,608 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to console content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="console-shell">
-    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-    <!-- Persistent Left Sidebar -->
-    <aside id="sidebar" class="sidebar" aria-label="Console sidebar">
-      <div class="sidebar-header">
-        <a href="#overview" class="brand-lockup">
-          <span class="brand-glyph" aria-hidden="true">
-            <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-              <path d="M14 2.5L24.5 14L14 25.5L3.5 14L14 2.5Z" stroke="currentColor" stroke-width="1.6"/>
-              <path d="M14 7.5L20 14L14 20.5L8 14L14 7.5Z" stroke="currentColor" stroke-width="1.2" opacity="0.6"/>
-              <circle cx="14" cy="14" r="2.4" fill="currentColor"/>
+  <!-- Full-viewport scroll-reactive & audio-reactive trance background -->
+  <canvas id="trance-canvas" class="trance-canvas" aria-hidden="true"></canvas>
+  <div class="page-scrim" aria-hidden="true"></div>
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand-link">
+        <span class="brand-claude">
+          <span class="brand-spark" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="10" y1="2.5" x2="10" y2="17.5"/>
+              <line x1="2.5" y1="10" x2="17.5" y2="10"/>
+              <line x1="4.7" y1="4.7" x2="15.3" y2="15.3"/>
+              <line x1="15.3" y1="4.7" x2="4.7" y2="15.3"/>
             </svg>
           </span>
-          <span class="brand-text">
-            <span class="brand-title">SK // HERMES-CONSOLE</span>
-            <span class="brand-sub">sebastiankowalik.com</span>
-          </span>
-        </a>
+          <span class="brand-prompt">❯</span>
+          <span class="brand-name">sebastiankowalik</span>
+        </span>
+        <span class="brand-hermes">
+          <span class="brand-hermes-glyph" aria-hidden="true">◈</span>
+          <span class="brand-name">hermes://sk</span>
+        </span>
+      </a>
 
-        <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Close navigation menu">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M5 5l10 10M15 5L5 15"/>
-          </svg>
-        </button>
-      </div>
+      <div class="topbar-right">
+        <nav class="slash-nav" aria-label="Primary navigation">
+          <a class="slash-link" href="#timeline" data-section="timeline">/timeline</a>
+          <a class="slash-link" href="#projects" data-section="projects">/projects</a>
+          <a class="slash-link" href="#practice" data-section="practice">/practice</a>
+          <a class="slash-link" href="#community" data-section="community">/community</a>
+          <a class="slash-link" href="travel/">/travel</a>
+        </nav>
 
-      <div class="sidebar-status">
-        <div class="status-row">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span class="status-label">ONLINE · PRINCIPAL SE</span>
-        </div>
-        <div class="status-meta">Microsoft SLED · Jersey City, NJ</div>
-      </div>
-
-      <nav class="sidebar-nav" aria-label="Console modules">
-        <div class="nav-group-label">CONSOLE MODULES</div>
-        <a class="nav-item is-active" href="#overview" data-section="overview">
-          <span class="nav-idx">00</span>
-          <span class="nav-name">Overview</span>
-        </a>
-        <a class="nav-item" href="#about" data-section="about">
-          <span class="nav-idx">01</span>
-          <span class="nav-name">About</span>
-        </a>
-        <a class="nav-item" href="#timeline" data-section="timeline">
-          <span class="nav-idx">02</span>
-          <span class="nav-name">Timeline</span>
-          <span class="nav-badge">DATA→AI</span>
-        </a>
-        <a class="nav-item" href="#skills" data-section="skills">
-          <span class="nav-idx">03</span>
-          <span class="nav-name">Skills</span>
-        </a>
-        <a class="nav-item" href="#projects" data-section="projects">
-          <span class="nav-idx">04</span>
-          <span class="nav-name">Projects</span>
-          <span class="nav-badge">4</span>
-        </a>
-        <a class="nav-item" href="#local-ai" data-section="local-ai">
-          <span class="nav-idx">05</span>
-          <span class="nav-name">Local AI</span>
-        </a>
-        <a class="nav-item" href="#community" data-section="community">
-          <span class="nav-idx">06</span>
-          <span class="nav-name">Community</span>
-        </a>
-        <a class="nav-item" href="#audio-lab" data-section="audio-lab">
-          <span class="nav-idx">07</span>
-          <span class="nav-name">Audio Lab</span>
-          <span class="nav-badge nav-badge-audio" id="nav-audio-badge">IDLE</span>
-        </a>
-        <a class="nav-item" href="#connect" data-section="connect">
-          <span class="nav-idx">08</span>
-          <span class="nav-name">Connect</span>
-        </a>
-      </nav>
-
-      <div class="sidebar-controls">
-        <div class="control-block">
-          <span class="control-label">SYNTH ENGINE</span>
-          <button id="sidebar-audio-btn" class="sidebar-audio-btn" type="button" aria-pressed="false">
-            <span class="audio-btn-indicator" aria-hidden="true"></span>
-            <span class="audio-btn-text" id="sidebar-audio-label">Start Audio Pulse</span>
-            <span class="audio-btn-bpm" id="sidebar-audio-bpm">124</span>
-          </button>
-        </div>
-
-        <div class="control-block">
-          <span class="control-label">DISPLAY MODE</span>
-          <div class="theme-segmented" role="group" aria-label="Color theme">
-            <button type="button" class="theme-seg-btn" data-set-theme="dark" aria-pressed="true">
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <path d="M13.2 10.1A5.5 5.5 0 0 1 5.9 2.8a5.6 5.6 0 1 0 7.3 7.3Z"/>
-              </svg>
-              <span>Dark</span>
+        <div class="topbar-tools">
+          <!-- Minimal Progressive Trance Synth Pill + Popover -->
+          <div id="synth-pill-group" class="synth-pill-group">
+            <button id="synth-toggle-btn" class="synth-toggle-btn" type="button" aria-pressed="false" title="Toggle progressive trance synthesizer">
+              <span class="synth-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="synth-pill-label">Synth</span>
             </button>
-            <button type="button" class="theme-seg-btn" data-set-theme="light" aria-pressed="false">
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <circle cx="8" cy="8" r="3"/>
-                <path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M12.6 3.4l-1.1 1.1M4.5 11.5l-1.1 1.1"/>
+            <button id="synth-popover-btn" class="synth-popover-btn" type="button" aria-expanded="false" aria-controls="synth-popover" aria-label="Open synth controls">
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5L6 8l3.5-3.5"/>
               </svg>
-              <span>Light</span>
             </button>
           </div>
-        </div>
-      </div>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-links">
-          <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="ext-chip">LinkedIn</a>
-          <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer" class="ext-chip">GitHub</a>
-          <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="ext-chip">Global AI NYC</a>
-        </div>
-        <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
-          <span>Connect on LinkedIn</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </aside>
+          <div id="synth-popover" class="synth-popover" role="dialog" aria-label="Ambient trance synth controls" hidden>
+            <div class="popover-head">
+              <span class="popover-title">❯ trance-synth</span>
+              <span id="popover-state" class="popover-state">IDLE · 124 BPM</span>
+            </div>
 
-    <!-- Main Workspace -->
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-left">
-          <button id="menu-toggle" class="icon-btn mobile-only" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M3 5.5h14M3 10h14M3 14.5h14"/>
+            <canvas id="popover-scope" class="popover-scope" aria-hidden="true"></canvas>
+
+            <div class="popover-group">
+              <div class="popover-label"><span>PRESET</span></div>
+              <div class="preset-list" role="group" aria-label="Synthesizer preset">
+                <button type="button" class="preset-btn is-active" data-preset="deep" aria-pressed="true">
+                  <span>Deep Progressive</span><span>124 BPM</span>
+                </button>
+                <button type="button" class="preset-btn" data-preset="melodic" aria-pressed="false">
+                  <span>Melodic Pulse</span><span>132 BPM</span>
+                </button>
+                <button type="button" class="preset-btn" data-preset="nocturne" aria-pressed="false">
+                  <span>Nocturne Arp</span><span>138 BPM</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="popover-group" for="filter-slider">
+              <span class="popover-label">
+                <span>FILTER CUTOFF</span>
+                <span id="filter-value" class="popover-val">2400 Hz</span>
+              </span>
+              <input id="filter-slider" type="range" min="320" max="8000" step="20" value="2400">
+            </label>
+
+            <label class="popover-group" for="volume-slider">
+              <span class="popover-label">
+                <span>VOLUME</span>
+                <span id="volume-value" class="popover-val">55%</span>
+              </span>
+              <input id="volume-slider" type="range" min="0" max="100" step="1" value="55">
+            </label>
+
+            <p class="popover-note">Web Audio progressive synth · feeds live FFT energy into the scroll-reactive canvas.</p>
+          </div>
+
+          <button id="skin-toggle" class="skin-toggle-btn" type="button" aria-pressed="false" aria-label="Switch visual skin between Claude and Hermes" title="Switch visual skin (Claude / Hermes)">
+            <span class="skin-dot" aria-hidden="true"></span>
+            <span id="skin-toggle-label">Claude</span>
+          </button>
+
+          <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <circle cx="9" cy="9" r="3.2"/>
+              <path d="M9 1.8v1.8M9 14.4v1.8M1.8 9h1.8M14.4 9h1.8M3.9 3.9l1.3 1.3M12.8 12.8l1.3 1.3M14.1 3.9l-1.3 1.3M5.2 12.8l-1.3 1.3"/>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M14.8 11.3A6.2 6.2 0 0 1 6.7 3.2a6.4 6.4 0 1 0 8.1 8.1Z"/>
             </svg>
           </button>
-          <div class="breadcrumb">
-            <span class="crumb-root">CONSOLE</span>
-            <span class="crumb-sep">/</span>
-            <span class="crumb-node">SEBASTIAN.KOWALIK</span>
-            <span class="crumb-sep">/</span>
-            <span id="active-route" class="crumb-active">OVERVIEW</span>
-          </div>
-        </div>
 
-        <div class="topbar-right">
-          <span class="top-telemetry desktop-only">LOC: JERSEY CITY, NJ</span>
-          <button id="topbar-audio-btn" class="top-pill top-pill-interactive" type="button" aria-pressed="false" title="Toggle progressive trance synthesizer">
-            <span class="pill-dot" aria-hidden="true"></span>
-            <span id="topbar-audio-label">AUDIO: AMBIENT</span>
+          <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M2.5 5h13M2.5 9h13M2.5 13h13"/>
+            </svg>
           </button>
-          <button id="topbar-theme-btn" class="top-pill top-pill-interactive" type="button" aria-label="Toggle color theme">
-            <span id="topbar-theme-label">DARK</span>
-          </button>
-          <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-            <span>LinkedIn</span>
-            <span aria-hidden="true">↗</span>
-          </a>
         </div>
-      </header>
-
-      <main id="main-content" class="console-main">
-        <!-- 00 // HERO OVERVIEW -->
-        <section id="overview" class="console-panel hero-panel" data-title="OVERVIEW">
-          <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
-
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">00 //</span>
-              <span class="panel-label">CONSOLE OVERVIEW</span>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip" id="hero-signal-chip">WAVEFORM · AMBIENT HARMONIC</span>
-            </div>
-          </div>
-
-          <div class="hero-body">
-            <div class="hero-copy">
-              <div class="hero-kicker">MICROSOFT SLED · APPLIED &amp; AGENTIC AI · JERSEY CITY, NJ</div>
-              <h1 class="hero-title">Sebastian Kowalik</h1>
-              <p class="hero-role">Principal Solution Engineer, Cloud &amp; AI at Microsoft</p>
-              <p class="hero-summary">
-                Guiding public-sector engineering teams from discovery and hands-on prototyping through evaluation
-                frameworks, regulated cloud deployment (<strong>Azure Gov · FedRAMP · CJIS · IRS 1075</strong>), and
-                production scale — alongside local-first agent workflows with <strong>Claude Code</strong>,
-                <strong>Nous Research Hermes</strong>, and <strong>OpenClaw</strong>.
-              </p>
-
-              <div class="hero-actions">
-                <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                  <span>Connect on LinkedIn</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="#projects" class="btn btn-secondary">
-                  <span>Explore Projects</span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-                <button id="hero-audio-btn" type="button" class="btn btn-ghost" aria-pressed="false">
-                  <span class="play-icon" aria-hidden="true">▶</span>
-                  <span id="hero-audio-label">Pulse Audio Synth</span>
-                </button>
-              </div>
-
-              <div class="hero-links">
-                <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="mono-link">
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M3.4 2.1a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6ZM2.2 5.8h2.4v8H2.2v-8Zm4 0h2.3v1.1h.03c.32-.6 1.1-1.24 2.27-1.24 2.43 0 2.88 1.6 2.88 3.68v4.46h-2.4V9.85c0-.94-.02-2.15-1.31-2.15-1.31 0-1.51 1.02-1.51 2.08v4.02H6.2v-8Z"/></svg>
-                  <span>linkedin/sebastiankowalik</span>
-                </a>
-                <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer" class="mono-link">
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.47-.15.47-.33v-1.2c-1.9.41-2.3-.92-2.3-.92-.31-.79-.76-1-.76-1-.62-.42.05-.41.05-.41.69.05 1.05.7 1.05.7.61 1.05 1.6.75 1.99.57.06-.44.24-.75.43-.92-1.52-.17-3.11-.76-3.11-3.38 0-.75.27-1.36.7-1.84-.07-.17-.3-.87.07-1.81 0 0 .58-.19 1.88.7a6.5 6.5 0 0 1 3.42 0c1.3-.89 1.88-.7 1.88-.7.37.94.14 1.64.07 1.81.44.48.7 1.09.7 1.84 0 2.63-1.6 3.21-3.12 3.38.25.21.46.63.46 1.27v1.89c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2Z"/></svg>
-                  <span>github/skowalik</span>
-                </a>
-                <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="mono-link">
-                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5.8"/><path d="M2.5 8h11M8 2.2c1.6 1.6 2.5 3.6 2.5 5.8S9.6 12.2 8 13.8M8 2.2C6.4 3.8 5.5 5.8 5.5 8s.9 4.2 2.5 5.8"/></svg>
-                  <span>Global AI NYC</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="operator-card">
-              <div class="operator-portrait-row">
-                <div class="portrait-frame">
-                  <img src="assets/headshot.jpg" alt="Sebastian Kowalik, Principal Solution Engineer, Cloud & AI at Microsoft" width="112" height="112" decoding="async">
-                  <span class="portrait-status" title="Active"></span>
-                </div>
-                <div class="operator-id">
-                  <span class="id-tag">OPERATOR // SK-01</span>
-                  <div class="id-name">Sebastian Kowalik</div>
-                  <div class="id-org">Microsoft · SLED</div>
-                </div>
-              </div>
-
-              <dl class="telemetry-kv">
-                <div class="kv-row">
-                  <dt>BASE</dt>
-                  <dd>Jersey City, NJ</dd>
-                </div>
-                <div class="kv-row">
-                  <dt>ARC</dt>
-                  <dd>12+ yrs · Data → AI</dd>
-                </div>
-                <div class="kv-row">
-                  <dt>CLOUD</dt>
-                  <dd>Azure Gov · Fabric · Foundry</dd>
-                </div>
-                <div class="kv-row">
-                  <dt>LOCAL STACK</dt>
-                  <dd>Claude Code · Hermes · OpenClaw</dd>
-                </div>
-                <div class="kv-row">
-                  <dt>COMMUNITY</dt>
-                  <dd>Global AI NYC Lead</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div class="hero-metrics" aria-label="Key career metrics">
-            <div class="metric-cell">
-              <span class="metric-value">100+</span>
-              <span class="metric-label">Public-Sector &amp; Enterprise Engagements (5+ yrs at Microsoft · 20+ production RAG &amp; agent deployments)</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-value">12+ YRS</span>
-              <span class="metric-label">Progression: Data Foundations → Cloud ML → Agentic AI</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-value">18 STATES</span>
-              <span class="metric-label">National SLED Scope · Regulated Cloud &amp; AI Architecture</span>
-            </div>
-            <div class="metric-cell">
-              <span class="metric-value">64 REPOS</span>
-              <span class="metric-label">Open-Source AI &amp; MCP Tooling (+ 3 upstream Microsoft AI accelerator PRs)</span>
-            </div>
-          </div>
-        </section>
-
-        <!-- 01 // ABOUT -->
-        <section id="about" class="console-panel" data-title="ABOUT">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">01 //</span>
-              <h2 class="panel-label">OPERATOR PROFILE</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">SLED · JERSEY CITY, NJ</span>
-            </div>
-          </div>
-
-          <div class="panel-body about-grid">
-            <div class="about-narrative">
-              <p>
-                I'm a <strong>Principal Solution Engineer, Cloud &amp; AI at Microsoft</strong>, based in
-                <strong>Jersey City, NJ</strong>, focused on <strong>State, Local &amp; Education (SLED)</strong> and
-                strategic public-sector organizations. Earning <strong>3 promotions in 5 years</strong>
-                (<span class="inline-mono">Senior CSA → Senior Tech Specialist → Solution Engineer → Principal</span>),
-                I own engagements end to end — spanning discovery, architecture, hands-on pilots, evaluation frameworks,
-                capacity planning, production deployment, and direct field-to-product engineering feedback.
-              </p>
-              <p>
-                My day-to-day focus is regulated public-sector cloud and applied AI, designing private-endpoint,
-                tenant-isolated systems aligned with <strong>Azure Government High</strong>, <strong>FedRAMP</strong>,
-                <strong>CJIS</strong>, <strong>IRS Pub 1075</strong>, and <strong>HIPAA</strong>. Over 12+ years, my
-                career has progressed deliberately across the full data-to-AI stack: from field survey collection and
-                web analytics to SQL warehousing, DevOps CI/CD, cloud Spark lakehouses, computer vision, and governed
-                multi-agent systems.
-              </p>
-              <p>
-                Outside enterprise deployments, I run local-first agent workflows using <strong>Claude Code</strong>,
-                <strong>Nous Research Hermes Agent</strong>, and <strong>OpenClaw</strong>, ship native SwiftUI apps
-                like <strong>Cascade</strong>, lead the <strong>Global AI NYC chapter</strong>, coach youth hockey, and
-                explore progressive melodic trance synthesis.
-              </p>
-            </div>
-
-            <div class="about-specs">
-              <div class="sub-card">
-                <div class="sub-card-head">CERTIFICATIONS</div>
-                <ul class="spec-list">
-                  <li>
-                    <span class="spec-bullet" aria-hidden="true">▸</span>
-                    <span>Microsoft Certified: Azure AI Engineer Associate</span>
-                  </li>
-                  <li>
-                    <span class="spec-bullet" aria-hidden="true">▸</span>
-                    <span>Microsoft Certified: Azure Data Engineer Associate</span>
-                  </li>
-                  <li>
-                    <span class="spec-bullet" aria-hidden="true">▸</span>
-                    <span>Databricks Certified Professional</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="sub-card-row">
-                <div class="sub-card">
-                  <div class="sub-card-head">LANGUAGES</div>
-                  <div class="tag-cloud">
-                    <span class="tech-tag">English</span>
-                    <span class="tech-tag">Polish</span>
-                    <span class="tech-tag">Spanish</span>
-                  </div>
-                </div>
-                <div class="sub-card">
-                  <div class="sub-card-head">REGULATED FOCUS</div>
-                  <div class="tag-cloud">
-                    <span class="tech-tag">Azure Gov High</span>
-                    <span class="tech-tag">FedRAMP · CJIS</span>
-                    <span class="tech-tag">IRS Pub 1075</span>
-                    <span class="tech-tag">HIPAA</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="operating-model" aria-label="Three-pillar delivery operating model">
-            <div class="op-model-bar">
-              <span class="op-model-label">DELIVERY ARCHITECTURE // 3-PILLAR OPERATING MODEL</span>
-              <span class="op-model-meta">FOUNDATION → ESTATE → PRODUCTION AI</span>
-            </div>
-            <div class="op-pillars">
-              <article class="op-pillar">
-                <div class="op-pillar-kicker">01 // MIGRATE &amp; MODERNIZE</div>
-                <p class="op-pillar-desc">
-                  Regulated cloud foundations, private endpoints, Day-1 security (Sentinel / Defender) &amp; legacy
-                  modernization.
-                </p>
-              </article>
-              <article class="op-pillar">
-                <div class="op-pillar-kicker">02 // UNIFY DATA ESTATE</div>
-                <p class="op-pillar-desc">
-                  Microsoft Fabric, OneLake, Azure Databricks, Purview governance &amp; Gov-Cloud architecture.
-                </p>
-              </article>
-              <article class="op-pillar">
-                <div class="op-pillar-kicker">03 // SHIP AGENTIC AI</div>
-                <p class="op-pillar-desc">
-                  Demo-first prototypes on real data, eval gates, HITL review, production scale &amp;
-                  product-engineering feedback.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- 02 // CAREER TIMELINE (KARPATHY STYLE WITH LOGOS) -->
-        <section id="timeline" class="console-panel" data-title="TIMELINE">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">02 //</span>
-              <h2 class="panel-label">CAREER TIMELINE · DATA → AI PROGRESSION</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">2010 → PRESENT</span>
-            </div>
-          </div>
-
-          <div class="trajectory-bar" aria-label="Data to AI career progression stages">
-            <span class="traj-step"><span class="traj-num">01</span> Academic &amp; Field Data</span>
-            <span class="traj-arrow" aria-hidden="true">→</span>
-            <span class="traj-step"><span class="traj-num">02</span> Web Analytics</span>
-            <span class="traj-arrow" aria-hidden="true">→</span>
-            <span class="traj-step"><span class="traj-num">03</span> Warehousing &amp; DevOps</span>
-            <span class="traj-arrow" aria-hidden="true">→</span>
-            <span class="traj-step"><span class="traj-num">04</span> Cloud Spark &amp; Applied ML</span>
-            <span class="traj-arrow" aria-hidden="true">→</span>
-            <span class="traj-step is-current"><span class="traj-num">05</span> Agentic AI &amp; Unified Data</span>
-          </div>
-
-          <div class="panel-body">
-            <ol class="timeline-list">
-              <!-- 1. Microsoft -->
-              <li class="tl-entry is-current">
-                <div class="tl-dates">2021 – Present</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="Microsoft" aria-label="Microsoft logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Microsoft">
-                      <rect x="4" y="4" width="13" height="13" rx="1.2" fill="#f25022"/>
-                      <rect x="19" y="4" width="13" height="13" rx="1.2" fill="#7fba00"/>
-                      <rect x="4" y="19" width="13" height="13" rx="1.2" fill="#00a4ef"/>
-                      <rect x="19" y="19" width="13" height="13" rx="1.2" fill="#ffb900"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">Microsoft</h3>
-                      <div class="tl-role">Principal Solution Engineer, Cloud &amp; AI · SLED</div>
-                    </div>
-                    <span class="stage-badge stage-current">Agentic AI &amp; Regulated Cloud</span>
-                  </div>
-                  <div class="tl-progression" aria-label="Microsoft title progression">
-                    <span class="prog-step">Senior CSA <span class="prog-yr">(2021–2023)</span></span>
-                    <span class="prog-arrow" aria-hidden="true">→</span>
-                    <span class="prog-step">Senior Tech Specialist, Data &amp; AI <span class="prog-yr">(2023–2025)</span></span>
-                    <span class="prog-arrow" aria-hidden="true">→</span>
-                    <span class="prog-step">Solution Engineer, Data Platform <span class="prog-yr">(2025–2026)</span></span>
-                    <span class="prog-arrow" aria-hidden="true">→</span>
-                    <span class="prog-step is-current">Principal Solution Engineer, Cloud &amp; AI <span class="prog-yr">(Feb 2026–Present)</span></span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li><strong>2021–2023 · Regulated Data Foundations &amp; Early Applied AI:</strong> Designed private-endpoint data lake landing zones powering real-time public transit operations, hub-and-spoke networking and Databricks architectures for a major regional utility (evolving over 4 years into production enterprise knowledge agents), and early form-extraction AI prototypes across state agencies.</li>
-                    <li><strong>2023–2025 · Production RAG, Legacy Code &amp; Statewide Adoption:</strong> Selected into a 3-person national SLED Data &amp; AI team leading 14 AI architecture deployments across 18 states. Guided public-facing RAG portals, LLM comprehension mapping a 40-year-old COBOL estate, multimodal engineering-diagram extraction feeding municipal GIS (evolved toward federated Azure Government High), judicial procurement review (~30% faster), contract review (~60% time savings), disaster-recovery fraud analytics, and a statewide GPT-4o assistant scaling to ~65,000 public employees.</li>
-                    <li><strong>2025–Present · Multi-Agent Systems, Evals &amp; Sovereign Governance:</strong> Promoted to Principal (Feb 2026). Architected tenant-isolated multi-agent risk pipelines with offline/online accuracy &amp; groundedness eval gates and human-in-the-loop review; permission-aware Foundry IQ / Fabric IQ retrieval over MCP; real-time multilingual emergency speech-to-speech translation prototypes; privacy-aware PII cleansing (Microsoft Presidio) &amp; AI Factory workshops; governed Fabric/OneLake/Purview medallion lakehouses; and sovereign cloud architecture across an 8,000+ database estate under IRS Pub 1075, CJIS, and HIPAA controls.</li>
-                    <li><strong>Field-to-Product Engineering &amp; National Scale:</strong> Escalated speech/language production bottlenecks in a citywide public chatbot directly to product engineering; serve on the Microsoft Foundry Product Feedback loop and public-sector Gov-Cloud parity channel (Arc, Databricks, Fabric); authored national playbooks (commercial/Gov API gateway token metering &amp; governance, Gov-Cloud analytics &amp; Unity Catalog frameworks, Synapse-to-Databricks migration, coding-agent SQL validation gates); delivered 200+ enablement sessions and 40+ hands-on workshops/hackathons in one year.</li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- 2. Insight -->
-              <li class="tl-entry">
-                <div class="tl-dates">2018 – 2021</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="Insight (Digital Innovation)" aria-label="Insight logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Insight">
-                      <rect x="3" y="3" width="30" height="30" rx="6" fill="#ae0a46"/>
-                      <circle cx="18" cy="11" r="2.9" fill="#ffffff"/>
-                      <path d="M15.4 16.2h5.2v10.8h-5.2z" fill="#ffffff"/>
-                      <circle cx="25.5" cy="11" r="1.7" fill="#ff9eb5"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">Insight <span class="tl-org-sub">(Digital Innovation)</span></h3>
-                      <div class="tl-role">Data &amp; AI Engineer</div>
-                    </div>
-                    <span class="stage-badge">Cloud Data, Spark &amp; Applied ML</span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li><strong>Applied Computer Vision &amp; Audio NLP:</strong> Built a Custom Vision defect-classification model achieving 92%+ precision/recall on underground utility infrastructure (concrete, steel, and brick) for a major metro energy utility, and an automated audio transcription &amp; sentiment/speaker-ID NLP pipeline for a national brokerage firm.</li>
-                    <li><strong>Cloud Lakehouse &amp; IoT Analytics:</strong> Orchestrated Azure Data Factory and Azure Databricks (PySpark) ETL/ELT pipelines for a statewide healthcare analytics platform, predictive aircraft-maintenance analytics for a federal defense aviation program, and Azure Digital Twins + Stream Analytics telemetry for connected commercial beverage equipment.</li>
-                    <li><strong>Enterprise BI &amp; Database Modernization:</strong> Architected global Power BI governance and executive reporting for a Fortune 100 retailer (training 300+ practitioners across 10+ US &amp; Europe workshops), a global pharmaceutical laboratory, and a multinational reinsurance brokerage; led an Oracle-to-SQL Server migration with bidirectional replication for a global wealth-advisory firm.</li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- 3. Avanade -->
-              <li class="tl-entry">
-                <div class="tl-dates">2014 – 2018</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="Avanade" aria-label="Avanade logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Avanade">
-                      <defs>
-                        <linearGradient id="avanade-grad" x1="0%" y1="100%" x2="100%" y2="0%">
-                          <stop offset="0%" stop-color="#ff5800"/>
-                          <stop offset="100%" stop-color="#ff9900"/>
-                        </linearGradient>
-                      </defs>
-                      <path d="M5 26.5L15.6 8.5c1.1-1.9 3.7-1.9 4.8 0L31 26.5h-5.6l-7.4-12.7-7.4 12.7H5Z" fill="url(#avanade-grad)"/>
-                      <path d="M13.6 24.5h8.8l-4.4-7.2-4.4 7.2Z" fill="#ff5800" opacity="0.88"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">Avanade</h3>
-                      <div class="tl-role">Analytics Consultant</div>
-                    </div>
-                    <span class="stage-badge">Data Warehousing &amp; DevOps</span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li><strong>Enterprise Data Warehousing &amp; BI:</strong> Built SQL Server ETL frameworks, dimensional models, and SSIS/SSAS/SSRS analytics cubes conforming data across 7 merged medical malpractice insurers; co-architected a real-time IoT analytics pipeline for a global building-systems provider.</li>
-                    <li><strong>DevOps &amp; Data Governance:</strong> Designed automated CI/CD pipelines cutting release times from 120 hours to &lt;24 hours with HIPAA-compliant synthetic test-data automation for a regional health insurer; managed Azure-hosted SQL and application infrastructure across 300+ automated deployments for a global P&amp;C insurer &amp; reinsurer.</li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- 4. The Swatch Group -->
-              <li class="tl-entry">
-                <div class="tl-dates">2012 – 2014</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="The Swatch Group" aria-label="The Swatch Group logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="The Swatch Group">
-                      <rect x="4" y="4" width="28" height="28" rx="4" fill="#d91e2a"/>
-                      <rect x="15" y="9" width="6" height="18" rx="0.8" fill="#ffffff"/>
-                      <rect x="9" y="15" width="18" height="6" rx="0.8" fill="#ffffff"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">The Swatch Group</h3>
-                      <div class="tl-role">eCommerce Coordinator</div>
-                    </div>
-                    <span class="stage-badge">Web Analytics &amp; Data Foundations</span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li>Managed luxury eCommerce catalog, product taxonomy, and web analytics (Magento, Google Analytics, Excel modeling), redesigning the site and digital campaigns to double annual online orders while coordinating with Swiss headquarters.</li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- 5. Vail Resorts -->
-              <li class="tl-entry">
-                <div class="tl-dates">2011 – 2014</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="Vail Resorts" aria-label="Vail Resorts logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Vail Resorts">
-                      <rect x="3" y="3" width="30" height="30" rx="6" fill="#0b3b60"/>
-                      <path d="M6 25.5L14.5 11.5L20 20.5L23.5 15L30 25.5H6Z" fill="#38bdf8"/>
-                      <path d="M14.5 11.5L17.4 16.2L15.4 17.5L13.5 16L11.7 16.4L14.5 11.5Z" fill="#ffffff"/>
-                      <path d="M23.5 15L25.7 18.5L23.8 19.2L22 18L23.5 15Z" fill="#e0f2fe"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">Vail Resorts</h3>
-                      <div class="tl-role">Marketing Insight Researcher · Seasonal</div>
-                    </div>
-                    <span class="stage-badge">Field Data Collection</span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li>Executed alpine customer research and raw survey data collection across mountain properties to inform guest-experience analytics.</li>
-                  </ul>
-                </div>
-              </li>
-
-              <!-- 6. Rutgers University -->
-              <li class="tl-entry">
-                <div class="tl-dates">2010 – 2014</div>
-                <div class="tl-rail">
-                  <span class="tl-dot" aria-hidden="true"></span>
-                  <div class="tl-logo" title="Rutgers University" aria-label="Rutgers University logo">
-                    <svg viewBox="0 0 36 36" width="32" height="32" role="img" aria-label="Rutgers University">
-                      <rect x="3" y="3" width="30" height="30" rx="6" fill="#cc0033"/>
-                      <path d="M9.5 9h10.2c4.1 0 6.8 2.2 6.8 5.7 0 2.6-1.5 4.4-4 5.2l4.4 7.1h-4.7l-3.8-6.4h-4.3v6.4H9.5V9Zm4.6 3.7v4.5h4.9c1.9 0 3-.9 3-2.3 0-1.4-1.1-2.2-3-2.2h-4.9Z" fill="#ffffff"/>
-                    </svg>
-                  </div>
-                </div>
-                <div class="tl-content">
-                  <div class="tl-header">
-                    <div>
-                      <h3 class="tl-org">Rutgers University</h3>
-                      <div class="tl-role">B.A., Information Technology &amp; Informatics</div>
-                    </div>
-                    <span class="stage-badge">Academic Foundation</span>
-                  </div>
-                  <ul class="tl-bullets">
-                    <li>Minor in Business &amp; Technical Writing (GPA 3.50/4.00); specializations in Statistics &amp; Business Intelligence and Managing IT Projects.</li>
-                  </ul>
-                </div>
-              </li>
-            </ol>
-          </div>
-        </section>
-
-        <!-- 03 // SKILLS MATRIX -->
-        <section id="skills" class="console-panel" data-title="SKILLS">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">03 //</span>
-              <h2 class="panel-label">CAPABILITY MATRIX</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">3 ACTIVE DOMAINS</span>
-            </div>
-          </div>
-
-          <div class="panel-body skills-grid">
-            <article class="skill-module">
-              <div class="module-top">
-                <span class="module-code">SYS.01</span>
-                <span class="module-status">REGULATED</span>
-              </div>
-              <h3 class="module-title">Azure Data &amp; Regulated Cloud</h3>
-              <p class="module-desc">Governed lakehouses, regulated public-sector landing zones, API gateway metering, and production capacity architecture.</p>
-              <ul class="module-list">
-                <li>Azure Government High · FedRAMP · CJIS · IRS 1075</li>
-                <li>Microsoft Fabric &amp; OneLake</li>
-                <li>Azure Databricks</li>
-                <li>Microsoft Foundry &amp; Purview</li>
-                <li>Private Endpoints &amp; Tenant-Isolated Deployments</li>
-                <li>API Gateway Token Metering &amp; Governance</li>
-                <li>Python · TypeScript · SQL · PySpark</li>
-              </ul>
-            </article>
-
-            <article class="skill-module">
-              <div class="module-top">
-                <span class="module-code">SYS.02</span>
-                <span class="module-status">PRODUCTION</span>
-              </div>
-              <h3 class="module-title">Agentic AI Systems</h3>
-              <p class="module-desc">Evaluation-driven multi-agent orchestration, protocol-native tooling, speech analysis, and grounded retrieval.</p>
-              <ul class="module-list">
-                <li>Evaluation Frameworks &amp; Regression Suites</li>
-                <li>Prompt Engineering &amp; Structured Outputs</li>
-                <li>Transcript &amp; Speech Analysis</li>
-                <li>MCP &amp; A2A Protocols</li>
-                <li>Multi-Agent Orchestration &amp; HITL Gates</li>
-                <li>Permission-Aware RAG &amp; GraphRAG</li>
-                <li>Claude / GPT / Frontier Model Routing</li>
-              </ul>
-            </article>
-
-            <article class="skill-module">
-              <div class="module-top">
-                <span class="module-code">SYS.03</span>
-                <span class="module-status module-status-amber">LOCAL-FIRST</span>
-              </div>
-              <h3 class="module-title">Local AI · Hermes &amp; OpenClaw</h3>
-              <p class="module-desc">Daily CLI coding agents, resilient model failover routing, custom MCP skills, and inspectable agent loops.</p>
-              <ul class="module-list">
-                <li>Claude Code &amp; CLI Coding Agents</li>
-                <li>Nous Research Hermes Agent Workflows</li>
-                <li>OpenClaw Local Agent Operations</li>
-                <li>MCP Servers &amp; Custom Skills</li>
-                <li>Dynamic Model Routing &amp; Failover (NIM / Ollama / vLLM)</li>
-                <li>Ground-Truth Agent Observability</li>
-                <li>Obsidian LLM-Wiki &amp; Personal Memory</li>
-              </ul>
-            </article>
-          </div>
-        </section>
-
-        <!-- 04 // PROJECTS -->
-        <section id="projects" class="console-panel" data-title="PROJECTS">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">04 //</span>
-              <h2 class="panel-label">SHIPPED SYSTEMS &amp; TOOLKITS</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">4 FEATURED BUILDS</span>
-            </div>
-          </div>
-
-          <div class="panel-body projects-grid">
-            <!-- Utility Outage Agent -->
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-tag">MULTI-AGENT · MCP</span>
-                <span class="project-index">PRJ-01</span>
-              </div>
-              <h3 class="project-title">Utility Outage Agent</h3>
-              <p class="project-desc">
-                Multi-agent system monitoring outage email inboxes, extracting structured incident telemetry, and triaging
-                30–50 daily outage reports down to 2–5 priority circuits using MCP tool integration and Microsoft Foundry.
-              </p>
-              <div class="tag-cloud">
-                <span class="tech-tag">Microsoft Foundry</span>
-                <span class="tech-tag">MCP</span>
-                <span class="tech-tag">Multi-Agent Triage</span>
-                <span class="tech-tag">Python</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/skowalik/utility-outage-agent" target="_blank" rel="noopener noreferrer" class="card-link">
-                  <span>View Repository</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Access Modernization -->
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-tag">SLED · MODERNIZATION</span>
-                <span class="project-index">PRJ-02</span>
-              </div>
-              <h3 class="project-title">MS Access Modernization Toolkit</h3>
-              <p class="project-desc">
-                End-to-end architecture guide and modernization toolkit for migrating legacy Microsoft Access databases
-                and forms into cloud-ready .NET Blazor web applications — built specifically for SLED teams.
-              </p>
-              <div class="tag-cloud">
-                <span class="tech-tag">.NET Blazor</span>
-                <span class="tech-tag">Azure SQL</span>
-                <span class="tech-tag">SLED</span>
-                <span class="tech-tag">Migration Toolkit</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/skowalik/ms-access-modernization-toolkit" target="_blank" rel="noopener noreferrer" class="card-link">
-                  <span>View Repository</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Databricks Workshop -->
-            <article class="project-card">
-              <div class="project-top">
-                <span class="project-tag">LAKEHOUSE · WORKSHOP</span>
-                <span class="project-index">PRJ-03</span>
-              </div>
-              <h3 class="project-title">Databricks Free Edition &amp; Workshop</h3>
-              <p class="project-desc">
-                Practical guide for Azure/Entra Databricks Free Edition paired with a national public-sector Databricks
-                Day workshop featuring hands-on notebooks, datasets, and AI/BI Genie walkthroughs.
-              </p>
-              <div class="tag-cloud">
-                <span class="tech-tag">Databricks</span>
-                <span class="tech-tag">Microsoft Entra</span>
-                <span class="tech-tag">AI/BI Genie</span>
-                <span class="tech-tag">Notebooks</span>
-              </div>
-              <div class="project-actions">
-                <a href="https://github.com/skowalik/databricks-free-edition-azure" target="_blank" rel="noopener noreferrer" class="card-link">
-                  <span>View Repository</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <!-- Cascade -->
-            <article class="project-card project-card-cascade">
-              <div class="project-top">
-                <span class="project-tag">iOS · WATCHOS · SHIPPED</span>
-                <span class="project-index">PRJ-04</span>
-              </div>
-              <div class="project-title-row">
-                <img src="cascade/app-icon.png" alt="Cascade Habit Tracker icon" class="project-app-icon" width="44" height="44" decoding="async">
-                <div>
-                  <h3 class="project-title">Cascade — Habit Tracker</h3>
-                  <div class="project-sub">Live on the Apple App Store</div>
-                </div>
-              </div>
-              <p class="project-desc">
-                AI-powered habit tracking app for iOS &amp; Apple Watch featuring an AI Habit Coach, smart behavioral
-                insights, and streak analytics — built end-to-end with SwiftUI and Firebase.
-              </p>
-              <div class="tag-cloud">
-                <span class="tech-tag">SwiftUI</span>
-                <span class="tech-tag">Apple Watch</span>
-                <span class="tech-tag">AI Habit Coach</span>
-                <span class="tech-tag">Firebase</span>
-              </div>
-              <div class="project-actions">
-                <a href="/cascade/" class="card-link">
-                  <span>Open /cascade</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-                <a href="https://apps.apple.com/us/app/cascade-habit-tracker/id6755660221" target="_blank" rel="noopener noreferrer" class="card-link card-link-muted">
-                  <span>App Store</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <!-- 05 // LOCAL AI & OPEN-SOURCE PRACTICE -->
-        <section id="local-ai" class="console-panel" data-title="LOCAL AI">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">05 //</span>
-              <h2 class="panel-label">LOCAL AI &amp; OPEN-SOURCE PRACTICE · CLAUDE CODE, HERMES &amp; OPENCLAW</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip status-chip-amber">64 PUBLIC REPOS · 3 UPSTREAM MSFT PRS</span>
-            </div>
-          </div>
-
-          <div class="panel-body local-ai-grid">
-            <div class="local-workbench">
-              <div class="terminal-bar">
-                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="term-cmd">hermes-console :: local-agent-practice</span>
-                <span class="term-state">READY</span>
-              </div>
-
-              <div class="practice-stack">
-                <div class="practice-item">
-                  <div class="practice-k">01 // CLAUDE CODE &amp; CLI CODING AGENTS</div>
-                  <div class="practice-v">
-                    Daily engineering workflows with <strong>Claude Code</strong> and CLI coding agents — prototyping
-                    repo-scale refactoring, structured tool-use harnesses, and coding-agent governance patterns before
-                    translating them into enterprise playbooks.
-                  </div>
-                </div>
-                <div class="practice-item">
-                  <div class="practice-k">02 // HERMES AGENT &amp; OPENCLAW</div>
-                  <div class="practice-v">
-                    Running <strong>Nous Research Hermes Agent</strong> and <strong>OpenClaw</strong> for persistent
-                    local-first agent loops, scheduled briefs, multi-provider model failover, and practical automation
-                    outside cloud sandboxes.
-                  </div>
-                </div>
-                <div class="practice-item">
-                  <div class="practice-k">03 // MCP SERVERS, SKILLS &amp; OBSIDIAN LLM-WIKI</div>
-                  <div class="practice-v">
-                    Authoring portable <strong>MCP servers</strong> and custom agent skills paired with a structured
-                    local <strong>Obsidian LLM-Wiki</strong> where agents synthesize and cross-link architecture notes
-                    with transparent markdown provenance.
-                  </div>
-                </div>
-                <div class="practice-item">
-                  <div class="practice-k">04 // GROUND-TRUTH OBSERVABILITY &amp; OPEN SOURCE</div>
-                  <div class="practice-v">
-                    Inspecting raw tool payloads, latency traces, routing fallbacks, and evaluation regressions directly
-                    — backed by <strong>64 public repositories</strong> and <strong>3 accepted upstream contributions</strong>
-                    to Microsoft open-source AI accelerators.
-                  </div>
-                </div>
-              </div>
-
-              <div class="terminal-snippet terminal-snippet-docked" aria-label="Local Hermes console manifest">
-                <code><span class="code-prompt">$</span> hermes status --profile local-dev</code>
-                <code><span class="code-key">agents:</span> claude-code · hermes · openclaw <span class="code-ok">[ACTIVE]</span></code>
-                <code><span class="code-key">router:</span> nvidia-nim-fallback <span class="code-ok">[ARMED]</span></code>
-                <code><span class="code-key">oss:</span> 64 public repos · 3 upstream MSFT AI PRs <span class="code-ok">[MERGED]</span></code>
-              </div>
-            </div>
-
-            <div class="skills-registry">
-              <div class="registry-head">
-                <span class="registry-title">PUBLIC AGENT SKILLS, MCP &amp; GOVERNANCE REPOS</span>
-                <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer" class="registry-link">ALL 64 REPOS ↗</a>
-              </div>
-
-              <a href="https://github.com/skowalik/hermes-agent-nvidia-fallback" target="_blank" rel="noopener noreferrer" class="skill-repo-card">
-                <div class="skill-repo-top">
-                  <span class="skill-repo-name">hermes-agent-nvidia-fallback</span>
-                  <span class="skill-repo-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="skill-repo-desc">
-                  Hermes Agent skill for dynamic NVIDIA NIM free-endpoint discovery, capability &amp; leaderboard ranking,
-                  and automatic model failover when primary providers throttle or drop.
-                </p>
-                <div class="tag-cloud">
-                  <span class="tech-tag">Hermes Skill</span>
-                  <span class="tech-tag">NVIDIA NIM</span>
-                  <span class="tech-tag">Model Failover</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/skowalik/north-jersey-golf-tee-times-skill" target="_blank" rel="noopener noreferrer" class="skill-repo-card">
-                <div class="skill-repo-top">
-                  <span class="skill-repo-name">north-jersey-golf-tee-times-skill</span>
-                  <span class="skill-repo-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="skill-repo-desc">
-                  Hermes Agent skill and fast local scanner that queries public North Jersey golf courses for open tee
-                  times and returns clean, actionable slot availability.
-                </p>
-                <div class="tag-cloud">
-                  <span class="tech-tag">Hermes Skill</span>
-                  <span class="tech-tag">Local Scanner</span>
-                  <span class="tech-tag">Automation</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/skowalik/tradingview-mcp" target="_blank" rel="noopener noreferrer" class="skill-repo-card">
-                <div class="skill-repo-top">
-                  <span class="skill-repo-name">tradingview-mcp</span>
-                  <span class="skill-repo-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="skill-repo-desc">
-                  Model Context Protocol server connecting Claude Code to TradingView Desktop for AI-assisted chart
-                  analysis and personal workflow automation.
-                </p>
-                <div class="tag-cloud">
-                  <span class="tech-tag">MCP Server</span>
-                  <span class="tech-tag">Claude Code</span>
-                  <span class="tech-tag">Workflow Automation</span>
-                </div>
-              </a>
-
-              <a href="https://github.com/skowalik/azure-marketplace-purchase-audit-workbook" target="_blank" rel="noopener noreferrer" class="skill-repo-card">
-                <div class="skill-repo-top">
-                  <span class="skill-repo-name">azure-marketplace-purchase-audit-workbook</span>
-                  <span class="skill-repo-arrow" aria-hidden="true">↗</span>
-                </div>
-                <p class="skill-repo-desc">
-                  Reusable, tenant-agnostic Azure Monitor Workbook auditing Azure Marketplace RBAC purchase permissions,
-                  Activity Log history, Marketplace spend, and cloud governance.
-                </p>
-                <div class="tag-cloud">
-                  <span class="tech-tag">Cloud Governance</span>
-                  <span class="tech-tag">Azure Monitor</span>
-                  <span class="tech-tag">RBAC Audit</span>
-                </div>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- 06 // COMMUNITY & BUILDER LEADERSHIP -->
-        <section id="community" class="console-panel" data-title="COMMUNITY">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">06 //</span>
-              <h2 class="panel-label">COMMUNITY &amp; BUILDER LEADERSHIP</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">GLOBAL AI NYC · NYC BUILD GUILD</span>
-            </div>
-          </div>
-
-          <div class="panel-body community-layout">
-            <div class="community-spotlights">
-              <article class="community-spotlight">
-                <div class="spotlight-meta">
-                  <span class="stage-badge stage-current">FOUNDER &amp; CO-ORGANIZER · NOV 2025–PRESENT</span>
-                  <span class="spotlight-venue">Microsoft Garage · 300 Lafayette St, NYC · 370+ members</span>
-                </div>
-                <h3 class="spotlight-title">Global AI NYC Chapter</h3>
-                <p class="spotlight-desc">
-                  Founded and co-organize monthly technical sessions in New York City covering Model Context Protocol
-                  (MCP), multi-agent orchestration, and applied AI with live hands-on demos across the NYC builder
-                  community — now 370+ members (launched with 125+ at the first event).
-                </p>
-                <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                  <span>Join Global AI NYC</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </article>
-
-              <article class="community-spotlight community-spotlight-secondary">
-                <div class="spotlight-meta">
-                  <span class="stage-badge stage-current">FOUNDER &amp; HOST · 2026–PRESENT</span>
-                  <span class="spotlight-venue">~50 Public-Sector Engineers · Hands-On Build Days</span>
-                </div>
-                <h3 class="spotlight-title">NYC Build Guild</h3>
-                <p class="spotlight-desc">
-                  Practitioner builder community running "Zero to Agents" build days for ~50 public-sector engineers —
-                  moving teams from first MCP tool call through coding agents, CI/CD pipelines, and production
-                  governance.
-                </p>
-                <span class="spotlight-tags">
-                  <span class="tech-tag">Zero to Agents</span>
-                  <span class="tech-tag">MCP &amp; Coding Agents</span>
-                  <span class="tech-tag">CI/CD &amp; Governance</span>
-                </span>
-              </article>
-            </div>
-
-            <div class="community-grid">
-              <article class="comm-card">
-                <div class="comm-kicker">NATIONAL SPEAKING &amp; LABS</div>
-                <h3 class="comm-title">Ignite, Build 2026, AI Tour &amp; Summits</h3>
-                <p class="comm-desc">
-                  Microsoft Ignite (San Francisco) MCP agent lab instructor, Microsoft Build 2026 speaker, Microsoft AI
-                  Tour (NYC / DC / Philadelphia) "Coding with Agents" lab lead, MCP Dev Summit North America, and
-                  Harrisburg University Data Analytics Summit keynote.
-                </p>
-              </article>
-
-              <article class="comm-card">
-                <div class="comm-kicker">RECOGNITION &amp; AWARDS</div>
-                <h3 class="comm-title">Microsoft Sales Excellence &amp; Culture Awards</h3>
-                <p class="comm-desc">
-                  Recipient of the <strong>Microsoft Sales Excellence Platinum Speaker Award</strong> and the
-                  <strong>Living Our Culture "Make it Happen"</strong> award for field technical leadership,
-                  high-impact customer enablement, and community building.
-                </p>
-              </article>
-
-              <article class="comm-card">
-                <div class="comm-kicker">MENTORSHIP · LEADERSHIP</div>
-                <h3 class="comm-title">Big Brothers Big Sisters</h3>
-                <p class="comm-desc">Member of the Leadership Council supporting youth mentorship programs and community outreach across the metro area.</p>
-              </article>
-
-              <article class="comm-card">
-                <div class="comm-kicker">ATHLETICS · COACHING</div>
-                <h3 class="comm-title">Youth Hockey Coach</h3>
-                <p class="comm-desc">Coaching youth ice hockey — building discipline, composure, and team fundamentals on and off the rink.</p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <!-- 07 // AUDIO LAB & VISUALIZER -->
-        <section id="audio-lab" class="console-panel" data-title="AUDIO LAB">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">07 //</span>
-              <h2 class="panel-label">AUDIO LAB · PROGRESSIVE TRANCE SYNTH &amp; VISUALIZER</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip" id="audio-status-chip">WEB AUDIO // IDLE</span>
-            </div>
-          </div>
-
-          <div class="panel-body audio-lab-body">
-            <div class="audio-intro">
-              <p>
-                Off the clock, I'm deeply into <strong>progressive and melodic trance</strong> (artists like
-                <strong>Marsh</strong>) and fascinated by where AI intersects with human musical creativity. This
-                self-contained Web Audio synthesizer generates warm progressive pads and rolling 16th-note arpeggios in
-                real time — driving both this analyzer and the <strong>Hero waveform canvas</strong> above.
-              </p>
-            </div>
-
-            <div class="visualizer-stage">
-              <div class="viz-hud-top">
-                <div class="viz-telemetry">
-                  <span>STATE: <strong id="hud-state">IDLE</strong></span>
-                  <span>TEMPO: <strong id="hud-bpm">124 BPM</strong></span>
-                  <span>CUTOFF: <strong id="hud-cutoff">2400 Hz</strong></span>
-                  <span>PEAK: <strong id="hud-peak">-∞ dB</strong></span>
-                </div>
-                <div class="viz-sync-badge">
-                  <span class="sync-dot" aria-hidden="true"></span>
-                  <span>HERO CANVAS LINKED</span>
-                </div>
-              </div>
-              <canvas id="audio-canvas" class="audio-canvas" aria-label="Audio frequency and waveform visualizer"></canvas>
-            </div>
-
-            <div class="synth-deck">
-              <div class="deck-transport">
-                <button id="audio-play-btn" type="button" class="btn btn-primary synth-play-btn" aria-pressed="false">
-                  <span id="audio-play-icon" aria-hidden="true">▶</span>
-                  <span id="audio-play-text">Start Synth</span>
-                </button>
-              </div>
-
-              <div class="deck-group">
-                <span class="deck-label">PRESET</span>
-                <div class="pill-group" role="group" aria-label="Synthesizer preset">
-                  <button type="button" class="deck-pill is-active" data-preset="deep" aria-pressed="true">124 BPM · Deep Progressive</button>
-                  <button type="button" class="deck-pill" data-preset="melodic" aria-pressed="false">132 BPM · Melodic Pulse</button>
-                  <button type="button" class="deck-pill" data-preset="nocturne" aria-pressed="false">138 BPM · Nocturne Arp</button>
-                </div>
-              </div>
-
-              <div class="deck-group">
-                <span class="deck-label">VISUALIZER MODE</span>
-                <div class="pill-group" role="group" aria-label="Visualizer display mode">
-                  <button type="button" class="deck-pill is-active" data-viz="spectrum" aria-pressed="true">Spectrum</button>
-                  <button type="button" class="deck-pill" data-viz="waveform" aria-pressed="false">Waveform</button>
-                  <button type="button" class="deck-pill" data-viz="harmonic" aria-pressed="false">Harmonic Field</button>
-                </div>
-              </div>
-
-              <div class="deck-sliders">
-                <label class="slider-control" for="filter-slider">
-                  <span class="slider-head">
-                    <span class="deck-label">FILTER CUTOFF</span>
-                    <span class="slider-val" id="filter-value">2400 Hz</span>
-                  </span>
-                  <input id="filter-slider" type="range" min="320" max="8000" step="20" value="2400">
-                </label>
-
-                <label class="slider-control" for="volume-slider">
-                  <span class="slider-head">
-                    <span class="deck-label">OUTPUT LEVEL</span>
-                    <span class="slider-val" id="volume-value">55%</span>
-                  </span>
-                  <input id="volume-slider" type="range" min="0" max="100" step="1" value="55">
-                </label>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 08 // CONNECT CTA -->
-        <section id="connect" class="console-panel connect-panel" data-title="CONNECT">
-          <div class="panel-head">
-            <div class="panel-head-left">
-              <span class="panel-index">08 //</span>
-              <h2 class="panel-label">ESTABLISH LINK</h2>
-            </div>
-            <div class="panel-head-right">
-              <span class="status-chip">PRIMARY CHANNEL · LINKEDIN</span>
-            </div>
-          </div>
-
-          <div class="panel-body connect-body">
-            <div class="connect-copy">
-              <h3 class="connect-title">Let's talk Applied &amp; Agentic AI, Regulated Cloud, or Global AI NYC.</h3>
-              <p class="connect-desc">
-                Whether you're architecting regulated public-sector AI, exploring local Claude Code, Hermes &amp;
-                OpenClaw workflows, or speaking at Global AI NYC — the fastest way to reach me is LinkedIn.
-              </p>
-            </div>
-            <div class="connect-actions">
-              <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
-                <span>Message on LinkedIn</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <div class="connect-secondary">
-                <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  <span>GitHub · @skowalik</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-                <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-                  <span>Global AI NYC</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <footer class="console-footer">
-        <div class="footer-left">
-          <span>sebastiankowalik.com</span>
-          <span class="footer-sep">·</span>
-          <span>Jersey City, NJ</span>
-          <span class="footer-sep">·</span>
-          <span>Static local-agent console · No trackers</span>
-        </div>
-        <div class="footer-right">
-          <a href="/cascade/">Cascade App</a>
-          <span class="footer-sep">·</span>
-          <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <span class="footer-sep">·</span>
-          <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </div>
-      </footer>
+      </div>
     </div>
-  </div>
+
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation" hidden>
+      <div class="mobile-nav-inner">
+        <a class="slash-link" href="#timeline">/timeline</a>
+        <a class="slash-link" href="#projects">/projects</a>
+        <a class="slash-link" href="#practice">/practice</a>
+        <a class="slash-link" href="#community">/community</a>
+        <a class="slash-link" href="travel/">/travel</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="editorial-main">
+    <!-- Hero (Karpathy-inspired side-by-side header) -->
+    <section id="top" class="hero">
+      <div class="hero-top">
+        <div class="hero-portrait-wrap">
+          <img src="assets/headshot.jpg" alt="Sebastian Kowalik" class="hero-portrait" width="124" height="124" decoding="async">
+        </div>
+
+        <div class="hero-content">
+          <h1 class="hero-name">Sebastian Kowalik</h1>
+          <p class="hero-subtitle">Principal Solution Engineer, Cloud &amp; AI · Microsoft · Jersey City, NJ</p>
+          <p class="hero-bio">
+            12+ years progressing from data foundations to regulated agentic AI across <strong>100+ public-sector &amp; enterprise engagements</strong>
+            — guiding engineering teams from discovery and hands-on prototypes through evaluation frameworks,
+            <strong>Azure Government High</strong>, <strong>FedRAMP</strong>, <strong>CJIS</strong>, and <strong>IRS Pub 1075</strong>
+            production deployments. Outside enterprise work, I build daily with <strong>Claude Code</strong>,
+            <strong>Nous Research Hermes Agent</strong>, and <strong>OpenClaw</strong>.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="cta-primary">
+              <span>Connect on LinkedIn</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub ↗</a>
+            <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="inline-link">Global AI NYC ↗</a>
+            <a href="travel/" class="inline-link">/travel →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-strip" aria-label="Career summary">
+        <span>12+ yrs Data → AI</span>
+        <span class="strip-sep">·</span>
+        <span>100+ engagements</span>
+        <span class="strip-sep">·</span>
+        <span>18 states SLED</span>
+        <span class="strip-sep">·</span>
+        <span>64 open-source repos</span>
+      </div>
+    </section>
+
+    <!-- Career Timeline (Karpathy Centerpiece) -->
+    <section id="timeline" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prompt-caret">❯</span>/timeline</h2>
+        <span class="section-note">Data Foundations → Cloud ML → Agentic AI</span>
+      </div>
+
+      <ol class="timeline-list">
+        <!-- 1. Microsoft -->
+        <li class="tl-item is-current">
+          <div class="tl-dates">2021 – Present</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="Microsoft" aria-label="Microsoft logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="Microsoft">
+                <rect x="4" y="4" width="13" height="13" rx="1.2" fill="#f25022"/>
+                <rect x="19" y="4" width="13" height="13" rx="1.2" fill="#7fba00"/>
+                <rect x="4" y="19" width="13" height="13" rx="1.2" fill="#00a4ef"/>
+                <rect x="19" y="19" width="13" height="13" rx="1.2" fill="#ffb900"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">Microsoft</h3>
+              <span class="tl-stage">Agentic AI &amp; Regulated Cloud</span>
+            </div>
+            <div class="tl-role">Principal Solution Engineer, Cloud &amp; AI · SLED</div>
+            <div class="tl-progression" aria-label="Microsoft role progression">
+              Senior CSA (2021–2023) → Senior Tech Specialist, Data &amp; AI (2023–2025) → Solution Engineer, Data Platform (2025–2026) → <strong>Principal Solution Engineer, Cloud &amp; AI (Feb 2026–Present)</strong>
+            </div>
+            <ul class="tl-bullets">
+              <li><strong>2021–2023 · Regulated Data Foundations &amp; Early Applied AI:</strong> Designed private-endpoint data lake landing zones powering real-time public transit operations, hub-and-spoke networking and Databricks architectures for a major regional utility (evolving over 4 years into production enterprise knowledge agents), and early form-extraction AI prototypes across state agencies.</li>
+              <li><strong>2023–2025 · Production RAG, Legacy Code &amp; Statewide Adoption:</strong> Selected into a 3-person national SLED Data &amp; AI team leading 14 AI architecture deployments across 18 states. Guided public-facing RAG portals, LLM comprehension mapping a 40-year-old COBOL estate, multimodal engineering-diagram extraction feeding municipal GIS (evolved toward federated Azure Government High), judicial procurement review (~30% faster), contract review (~60% time savings), disaster-recovery fraud analytics, and a statewide GPT-4o assistant scaling to ~65,000 public employees.</li>
+              <li><strong>2025–Present · Multi-Agent Systems, Evals &amp; Sovereign Governance:</strong> Promoted to Principal (Feb 2026). Architected tenant-isolated multi-agent risk pipelines with offline/online accuracy &amp; groundedness eval gates and human-in-the-loop review; permission-aware Foundry IQ / Fabric IQ retrieval over MCP; real-time multilingual emergency speech-to-speech translation prototypes; privacy-aware PII cleansing (Microsoft Presidio) &amp; AI Factory workshops; governed Fabric/OneLake/Purview medallion lakehouses; and sovereign cloud architecture across an 8,000+ database estate under IRS Pub 1075, CJIS, and HIPAA controls.</li>
+              <li><strong>Field-to-Product Engineering &amp; National Scale:</strong> Escalated speech/language production bottlenecks in a citywide public chatbot directly to product engineering; serve on the Microsoft Foundry Product Feedback loop and public-sector Gov-Cloud parity channel (Arc, Databricks, Fabric); authored national playbooks (commercial/Gov API gateway token metering &amp; governance, Gov-Cloud analytics &amp; Unity Catalog frameworks, Synapse-to-Databricks migration, coding-agent SQL validation gates); delivered 200+ enablement sessions and 40+ hands-on workshops/hackathons in one year.</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- 2. Insight -->
+        <li class="tl-item">
+          <div class="tl-dates">2018 – 2021</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="Insight (Digital Innovation)" aria-label="Insight logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="Insight">
+                <rect x="3" y="3" width="30" height="30" rx="6" fill="#ae0a46"/>
+                <circle cx="18" cy="11" r="2.9" fill="#ffffff"/>
+                <path d="M15.4 16.2h5.2v10.8h-5.2z" fill="#ffffff"/>
+                <circle cx="25.5" cy="11" r="1.7" fill="#ff9eb5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">Insight <span class="tl-org-sub">(Digital Innovation)</span></h3>
+              <span class="tl-stage">Cloud Data, Spark &amp; Applied ML</span>
+            </div>
+            <div class="tl-role">Data &amp; AI Engineer</div>
+            <ul class="tl-bullets">
+              <li><strong>Applied Computer Vision &amp; Audio NLP:</strong> Built a Custom Vision defect-classification model achieving 92%+ precision/recall on underground utility infrastructure (concrete, steel, and brick) for a major metro energy utility, and an automated audio transcription &amp; sentiment/speaker-ID NLP pipeline for a national brokerage firm.</li>
+              <li><strong>Cloud Lakehouse &amp; IoT Analytics:</strong> Orchestrated Azure Data Factory and Azure Databricks (PySpark) ETL/ELT pipelines for a statewide healthcare analytics platform, predictive aircraft-maintenance analytics for a federal defense aviation program, and Azure Digital Twins + Stream Analytics telemetry for connected commercial beverage equipment.</li>
+              <li><strong>Enterprise BI &amp; Database Modernization:</strong> Architected global Power BI governance and executive reporting for a Fortune 100 retailer (training 300+ practitioners across 10+ US &amp; Europe workshops), a global pharmaceutical laboratory, and a multinational reinsurance brokerage; led an Oracle-to-SQL Server migration with bidirectional replication for a global wealth-advisory firm.</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- 3. Avanade -->
+        <li class="tl-item">
+          <div class="tl-dates">2014 – 2018</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="Avanade" aria-label="Avanade logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="Avanade">
+                <defs>
+                  <linearGradient id="avanade-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#ff5800"/>
+                    <stop offset="100%" stop-color="#ff9900"/>
+                  </linearGradient>
+                </defs>
+                <path d="M5 26.5L15.6 8.5c1.1-1.9 3.7-1.9 4.8 0L31 26.5h-5.6l-7.4-12.7-7.4 12.7H5Z" fill="url(#avanade-grad)"/>
+                <path d="M13.6 24.5h8.8l-4.4-7.2-4.4 7.2Z" fill="#ff5800" opacity="0.88"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">Avanade</h3>
+              <span class="tl-stage">Data Warehousing &amp; DevOps</span>
+            </div>
+            <div class="tl-role">Analytics Consultant</div>
+            <ul class="tl-bullets">
+              <li><strong>Enterprise Data Warehousing &amp; BI:</strong> Built SQL Server ETL frameworks, dimensional models, and SSIS/SSAS/SSRS analytics cubes conforming data across 7 merged medical malpractice insurers; co-architected a real-time IoT analytics pipeline for a global building-systems provider.</li>
+              <li><strong>DevOps &amp; Data Governance:</strong> Designed automated CI/CD pipelines cutting release times from 120 hours to &lt;24 hours with HIPAA-compliant synthetic test-data automation for a regional health insurer; managed Azure-hosted SQL and application infrastructure across 300+ automated deployments for a global P&amp;C insurer &amp; reinsurer.</li>
+            </ul>
+          </div>
+        </li>
+
+        <!-- 4. The Swatch Group -->
+        <li class="tl-item">
+          <div class="tl-dates">2012 – 2014</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="The Swatch Group" aria-label="The Swatch Group logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="The Swatch Group">
+                <rect x="4" y="4" width="28" height="28" rx="4" fill="#d91e2a"/>
+                <rect x="15" y="9" width="6" height="18" rx="0.8" fill="#ffffff"/>
+                <rect x="9" y="15" width="18" height="6" rx="0.8" fill="#ffffff"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">The Swatch Group</h3>
+              <span class="tl-stage">Web Analytics &amp; Data Foundations</span>
+            </div>
+            <div class="tl-role">eCommerce Coordinator</div>
+            <p class="tl-prose">
+              Managed luxury eCommerce catalog, product taxonomy, and web analytics (Magento, Google Analytics, Excel
+              modeling), redesigning the site and digital campaigns to double annual online orders while coordinating
+              with Swiss headquarters.
+            </p>
+          </div>
+        </li>
+
+        <!-- 5. Vail Resorts -->
+        <li class="tl-item">
+          <div class="tl-dates">2011 – 2014</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="Vail Resorts" aria-label="Vail Resorts logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="Vail Resorts">
+                <rect x="3" y="3" width="30" height="30" rx="6" fill="#0b3b60"/>
+                <path d="M6 25.5L14.5 11.5L20 20.5L23.5 15L30 25.5H6Z" fill="#38bdf8"/>
+                <path d="M14.5 11.5L17.4 16.2L15.4 17.5L13.5 16L11.7 16.4L14.5 11.5Z" fill="#ffffff"/>
+                <path d="M23.5 15L25.7 18.5L23.8 19.2L22 18L23.5 15Z" fill="#e0f2fe"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">Vail Resorts</h3>
+              <span class="tl-stage">Field Data Collection</span>
+            </div>
+            <div class="tl-role">Marketing Insight Researcher · Seasonal</div>
+            <p class="tl-prose">
+              Executed alpine customer research and raw survey data collection across mountain properties to inform
+              guest-experience analytics.
+            </p>
+          </div>
+        </li>
+
+        <!-- 6. Rutgers University -->
+        <li class="tl-item">
+          <div class="tl-dates">2010 – 2014</div>
+          <div class="tl-rail">
+            <div class="tl-logo" title="Rutgers University" aria-label="Rutgers University logo">
+              <svg viewBox="0 0 36 36" width="26" height="26" role="img" aria-label="Rutgers University">
+                <rect x="3" y="3" width="30" height="30" rx="6" fill="#cc0033"/>
+                <path d="M9.5 9h10.2c4.1 0 6.8 2.2 6.8 5.7 0 2.6-1.5 4.4-4 5.2l4.4 7.1h-4.7l-3.8-6.4h-4.3v6.4H9.5V9Zm4.6 3.7v4.5h4.9c1.9 0 3-.9 3-2.3 0-1.4-1.1-2.2-3-2.2h-4.9Z" fill="#ffffff"/>
+              </svg>
+            </div>
+          </div>
+          <div class="tl-body">
+            <div class="tl-head">
+              <h3 class="tl-org">Rutgers University</h3>
+              <span class="tl-stage">Academic Foundation</span>
+            </div>
+            <div class="tl-role">B.A., Information Technology &amp; Informatics</div>
+            <p class="tl-prose">
+              Minor in Business &amp; Technical Writing (GPA 3.50/4.00); specializations in Statistics &amp; Business
+              Intelligence and Managing IT Projects.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prompt-caret">❯</span>/projects</h2>
+        <span class="section-note">Selected systems, toolkits &amp; apps</span>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-item">
+          <div class="project-head">
+            <h3 class="project-name">Utility Outage Agent</h3>
+            <a href="https://github.com/skowalik/utility-outage-agent" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Multi-agent system monitoring outage email inboxes, extracting structured incident telemetry, and triaging
+            30–50 daily outage reports down to 2–5 priority circuits with MCP tool integration and Microsoft Foundry.
+          </p>
+          <div class="project-meta">
+            <span>Foundry · MCP · Multi-Agent · Python</span>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-head">
+            <h3 class="project-name">Access Modernization Toolkit</h3>
+            <a href="https://github.com/skowalik/ms-access-modernization-toolkit" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            End-to-end architecture guide and migration toolkit for modernizing legacy Microsoft Access databases and
+            forms into cloud-ready .NET Blazor web applications — built for State, Local &amp; Education teams.
+          </p>
+          <div class="project-meta">
+            <span>.NET Blazor · Azure SQL · SLED</span>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-head">
+            <h3 class="project-name">Databricks Workshop</h3>
+            <a href="https://github.com/skowalik/databricks-free-edition-azure" target="_blank" rel="noopener noreferrer" class="text-link">GitHub ↗</a>
+          </div>
+          <p class="project-desc">
+            Practical guide for Azure/Entra Databricks Free Edition paired with a national public-sector Databricks Day
+            workshop featuring hands-on notebooks, datasets, and AI/BI Genie walkthroughs.
+          </p>
+          <div class="project-meta">
+            <span>Databricks · Entra · AI/BI Genie</span>
+          </div>
+        </article>
+
+        <article class="project-item">
+          <div class="project-head">
+            <div class="project-title-wrap">
+              <img src="cascade/app-icon.png" alt="Cascade Habit Tracker icon" class="project-icon" width="30" height="30" decoding="async">
+              <h3 class="project-name">Cascade</h3>
+            </div>
+            <div class="project-links">
+              <a href="/cascade/" class="text-link">/cascade →</a>
+              <a href="https://apps.apple.com/us/app/cascade-habit-tracker/id6755660221" target="_blank" rel="noopener noreferrer" class="text-link text-link-muted">App Store ↗</a>
+            </div>
+          </div>
+          <p class="project-desc">
+            AI-powered habit tracking iOS &amp; Apple Watch app with an AI Habit Coach, smart behavioral insights, and
+            streak analytics — built end-to-end with SwiftUI and Firebase.
+          </p>
+          <div class="project-meta">
+            <span>SwiftUI · watchOS · AI Coach · Firebase</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & Local AI Practice -->
+    <section id="practice" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prompt-caret">❯</span>/practice</h2>
+        <span class="section-note">Delivery model, regulated cloud &amp; local agents</span>
+      </div>
+
+      <!-- Compact 3-Pillar Delivery Model -->
+      <div class="pillars-strip" aria-label="Three-pillar delivery model">
+        <div class="pillar-cell">
+          <div class="pillar-head">01 Migrate &amp; Modernize</div>
+          <p class="pillar-desc">Regulated cloud foundations, private endpoints, Day-1 security (Sentinel / Defender) &amp; legacy modernization.</p>
+        </div>
+        <div class="pillar-cell">
+          <div class="pillar-head">02 Unify Data Estate</div>
+          <p class="pillar-desc">Microsoft Fabric, OneLake, Azure Databricks, Purview governance &amp; Gov-Cloud architecture.</p>
+        </div>
+        <div class="pillar-cell">
+          <div class="pillar-head">03 Ship Agentic AI</div>
+          <p class="pillar-desc">Demo-first prototypes on real data, eval gates, HITL review, production scale &amp; product-engineering feedback.</p>
+        </div>
+      </div>
+
+      <!-- Clean 3-Column Typographic Capability Matrix -->
+      <div class="skills-columns">
+        <div>
+          <h3 class="skill-col-title">Azure Data &amp; Regulated Cloud</h3>
+          <ul class="skill-list">
+            <li>Azure Gov High · FedRAMP · CJIS · IRS 1075</li>
+            <li>Microsoft Fabric &amp; OneLake</li>
+            <li>Azure Databricks &amp; Unity Catalog</li>
+            <li>Microsoft Foundry &amp; Purview</li>
+            <li>Private Endpoints &amp; Tenant Isolation</li>
+            <li>API Gateway Token Metering &amp; Governance</li>
+            <li>Python · TypeScript · SQL · PySpark</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="skill-col-title">Agentic AI &amp; Evals</h3>
+          <ul class="skill-list">
+            <li>MCP &amp; A2A Protocols</li>
+            <li>Multi-Agent Orchestration &amp; HITL Gates</li>
+            <li>Evaluation Frameworks &amp; Regression Suites</li>
+            <li>Prompt Engineering &amp; Structured Outputs</li>
+            <li>Permission-Aware RAG &amp; GraphRAG</li>
+            <li>Multimodal &amp; Speech Analysis</li>
+            <li>Frontier Model Routing (Claude · GPT · Gemini)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="skill-col-title">Local AI &amp; Open Source</h3>
+          <ul class="skill-list">
+            <li>Claude Code &amp; CLI Coding Agents</li>
+            <li>Nous Research Hermes Agent</li>
+            <li>OpenClaw Local Agent Workflows</li>
+            <li>Local Model Failover (NIM / Ollama / vLLM)</li>
+            <li>Custom MCP Servers &amp; Agent Skills</li>
+            <li>Obsidian LLM-Wiki &amp; Agent Observability</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Open-Source Highlights -->
+      <div class="oss-block">
+        <div class="oss-head">
+          <span class="oss-title">Open-Source Highlights</span>
+          <span class="oss-stat">64 public repos · 3 accepted Microsoft AI accelerator PRs</span>
+        </div>
+
+        <ul class="oss-list">
+          <li class="oss-row">
+            <a href="https://github.com/skowalik/hermes-agent-nvidia-fallback" target="_blank" rel="noopener noreferrer" class="oss-repo">hermes-agent-nvidia-fallback ↗</a>
+            <span class="oss-desc">Hermes Agent skill for dynamic NVIDIA NIM free-endpoint discovery, capability ranking, and automatic model failover.</span>
+          </li>
+          <li class="oss-row">
+            <a href="https://github.com/skowalik/north-jersey-golf-tee-times-skill" target="_blank" rel="noopener noreferrer" class="oss-repo">north-jersey-golf-tee-times-skill ↗</a>
+            <span class="oss-desc">Hermes Agent skill and fast local scanner returning open tee-time slots across North Jersey public golf courses.</span>
+          </li>
+          <li class="oss-row">
+            <a href="https://github.com/skowalik/tradingview-mcp" target="_blank" rel="noopener noreferrer" class="oss-repo">tradingview-mcp ↗</a>
+            <span class="oss-desc">MCP server connecting Claude Code to TradingView Desktop for AI-assisted chart analysis and personal workflow automation.</span>
+          </li>
+          <li class="oss-row">
+            <a href="https://github.com/skowalik/azure-marketplace-purchase-audit-workbook" target="_blank" rel="noopener noreferrer" class="oss-repo">azure-marketplace-purchase-audit-workbook ↗</a>
+            <span class="oss-desc">Tenant-agnostic Azure Monitor Workbook auditing Marketplace RBAC purchase permissions, Activity Logs, and cloud governance.</span>
+          </li>
+        </ul>
+
+        <div class="creds-line">
+          <strong>Certifications:</strong> Microsoft Certified Azure AI Engineer Associate · Azure Data Engineer Associate · Databricks Certified Professional
+          &nbsp;·&nbsp;
+          <strong>Languages:</strong> English, Polish, Spanish
+        </div>
+      </div>
+    </section>
+
+    <!-- Community, Speaking & Beyond Code -->
+    <section id="community" class="section">
+      <div class="section-head">
+        <h2 class="section-title"><span class="prompt-caret">❯</span>/community</h2>
+        <span class="section-note">NYC AI builders, talks &amp; beyond code</span>
+      </div>
+
+      <div class="editorial-rows">
+        <div class="ed-row">
+          <div class="ed-label">
+            Global AI NYC
+            <span class="ed-sub">Founder · 370+ members</span>
+          </div>
+          <div class="ed-body">
+            <p>
+              Founded and co-organize the official <strong>Global AI NYC chapter</strong> (Nov 2025–Present, launched
+              with 125+ at the first event, now 370+ members). Monthly hands-on sessions on MCP, multi-agent
+              orchestration, and applied AI hosted at Microsoft Garage (300 Lafayette St, NYC).
+            </p>
+            <div class="ed-actions">
+              <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer" class="text-link">Join Global AI NYC ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ed-row">
+          <div class="ed-label">
+            NYC Build Guild
+            <span class="ed-sub">Founder &amp; Host · 2026–</span>
+          </div>
+          <div class="ed-body">
+            <p>
+              Practitioner builder community running <strong>"Zero to Agents"</strong> build days for ~50 public-sector
+              engineers — covering MCP servers, coding agents, CI/CD pipelines, and production governance.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-row">
+          <div class="ed-label">
+            Speaking &amp; Awards
+            <span class="ed-sub">National &amp; Summits</span>
+          </div>
+          <div class="ed-body">
+            <p>
+              <strong>Microsoft Ignite</strong> (San Francisco, MCP agent lab instructor), <strong>Microsoft Build 2026</strong>,
+              <strong>Microsoft AI Tour</strong> (NYC / DC / Philadelphia, "Coding with Agents" lab),
+              <strong>MCP Dev Summit North America</strong>, and <strong>Harrisburg University Data Analytics Summit</strong>
+              keynote. Recipient of the <strong>Microsoft Sales Excellence Platinum Speaker Award</strong> and the
+              <strong>Living Our Culture "Make it Happen"</strong> award.
+            </p>
+          </div>
+        </div>
+
+        <div class="ed-row">
+          <div class="ed-label">
+            Beyond Code
+            <span class="ed-sub">Mentorship · Music</span>
+          </div>
+          <div class="ed-body">
+            <p>
+              <strong>Big Brothers Big Sisters</strong> Leadership Council, <strong>Youth Hockey Coach</strong>,
+              snowboarding, and deep love for <strong>progressive &amp; melodic trance</strong> (artists like
+              <strong>Marsh</strong>) and the intersection of AI and musical craft. Also putting together a
+              <a href="travel/" class="text-link">map of favorite places traveled →</a>
+            </p>
+            <div class="ed-actions">
+              <button id="community-synth-btn" type="button" class="synth-inline-btn" aria-pressed="false">
+                <span aria-hidden="true">▶</span>
+                <span id="community-synth-label">Play ambient trance synth</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-left">sebastiankowalik.com · Jersey City, NJ</div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/sebastiankowalik/" target="_blank" rel="noopener noreferrer" class="footer-cta">LinkedIn ↗</a>
+      <a href="https://github.com/skowalik" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://globalai.community/chapters/new-york/" target="_blank" rel="noopener noreferrer">Global AI NYC ↗</a>
+      <a href="/cascade/">Cascade</a>
+      <a href="travel/">/travel</a>
+    </div>
+  </footer>
 
   <script src="app.js" defer></script>
 </body>
